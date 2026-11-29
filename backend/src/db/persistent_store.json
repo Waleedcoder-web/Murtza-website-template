@@ -1,6 +1,17 @@
 {
   "products": [
     {
+      "id": 1795936782478,
+      "name": "Pro Soccer Jersey Test",
+      "sku": "PRO-187",
+      "price": 0,
+      "sport": "automated-test-uniforms",
+      "category": "automated-test-uniforms",
+      "image": "",
+      "type": "model",
+      "description": "High performance breathable jersey"
+    },
+    {
       "id": 1795936189092,
       "name": "Pro Soccer Jersey Test",
       "sku": "PRO-400",
@@ -298,6 +309,20 @@
   ],
   "inquiries": [
     {
+      "id": 1795936782495,
+      "type": "Contact Form",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "subject": "Custom Uniform Quote",
+      "message": "Need 50 custom basketball kits",
+      "project_details": null,
+      "budget_range": null,
+      "status": "replied",
+      "created_at": "2026-11-29T07:19:42.495Z",
+      "reply_notes": "Quote sent by email",
+      "replied_at": "2026-11-29T07:19:42.501Z"
+    },
+    {
       "id": 1795936189110,
       "type": "Contact Form",
       "name": "John Doe",
@@ -368,6 +393,25 @@
     }
   ],
   "orders": [
+    {
+      "id": 1795936782487,
+      "order_number": "PO-633268",
+      "customer_name": "Test Customer",
+      "email": "test@example.com",
+      "phone": "1234567890",
+      "team_name": "",
+      "sport": "General Sportswear",
+      "delivery_date": null,
+      "items_count": 1,
+      "total": 0,
+      "status": "in_production",
+      "tracking_carrier": "FedEx Priority Freight",
+      "tracking_number": "",
+      "tracking_status_text": "Order received at Snowtop Sports factory and queued for production.",
+      "notes": "Test order note",
+      "created_at": "2026-11-29T07:19:42.487Z",
+      "updated_at": "2026-11-29T07:19:42.493Z"
+    },
     {
       "id": 1795936189099,
       "order_number": "PO-387363",
@@ -636,6 +680,15 @@
     },
     {
       "id": 1795936189088,
+      "name": "Automated Test Uniforms",
+      "slug": "automated-test-uniforms",
+      "description": "Created by automated test suite",
+      "image": "/assets/images/sport-7v7.png",
+      "is_active": true,
+      "product_count": 0
+    },
+    {
+      "id": 1795936782473,
       "name": "Automated Test Uniforms",
       "slug": "automated-test-uniforms",
       "description": "Created by automated test suite",

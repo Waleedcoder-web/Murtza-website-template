@@ -358,8 +358,8 @@
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
           <a href="https://instagram.com" target="_blank" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/923040999605" target="_blank" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          <a href="mailto:snowtopsports@gmail.com" class="social-btn" title="Email"><i class="bi bi-envelope"></i></a>
+          <a href="https://wa.me/923040999605" target="_blank" class="social-btn" id="footerWhatsAppSocial" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:snowtopsports@gmail.com" class="social-btn" id="footerEmailSocial" title="Email"><i class="bi bi-envelope"></i></a>
         </div>
       </div>
 
@@ -368,10 +368,10 @@
         <div class="footer-col">
           <h4>WORKING HOURS</h4>
           <ul class="schedule-list">
-            <li><span>Monday – Saturday</span> <strong class="text-white">09:00 – 20:00 PKT</strong></li>
-            <li><span>Sunday</span> <span class="text-secondary">Production Only</span></li>
-            <li><span>WhatsApp Support</span> <span class="text-success fw-bold">24/7 Available</span></li>
-            <li><span>Order Dispatch</span> <strong class="text-white">Worldwide Daily</strong></li>
+            <li><span>Monday – Saturday</span> <strong class="text-white" id="footerHoursWeekday">09:00 – 20:00 PKT</strong></li>
+            <li><span>Sunday</span> <span class="text-secondary" id="footerHoursWeekend">Production Only</span></li>
+            <li><span>WhatsApp Support</span> <span class="text-success fw-bold" id="footerSupportHours">24/7 Available</span></li>
+            <li><span>Order Dispatch</span> <strong class="text-white" id="footerDispatchInfo">Worldwide Daily</strong></li>
           </ul>
         </div>
 
@@ -381,23 +381,23 @@
           <ul class="footer-contact-list">
             <li>
               <i class="bi bi-telephone text-white"></i> 
-              <a href="tel:+923040999605" class="text-light text-decoration-none">+92 304 0999605</a>
+              <a href="tel:+923040999605" id="footerPhone" class="text-light text-decoration-none">+92 304 0999605</a>
             </li>
             <li>
               <i class="bi bi-whatsapp text-success"></i> 
-              <a href="https://wa.me/923040999605" target="_blank" class="text-light text-decoration-none">+92 304 0999605 (WhatsApp)</a>
+              <a href="https://wa.me/923040999605" id="footerWhatsApp" target="_blank" class="text-light text-decoration-none">+92 304 0999605 (WhatsApp)</a>
             </li>
             <li>
               <i class="bi bi-envelope text-white"></i> 
-              <a href="mailto:snowtopsports@gmail.com" class="text-light text-decoration-none">snowtopsports@gmail.com</a>
+              <a href="mailto:snowtopsports@gmail.com" id="footerEmail" class="text-light text-decoration-none">snowtopsports@gmail.com</a>
             </li>
             <li>
               <i class="bi bi-geo-alt text-danger"></i> 
-              <span>Defence Road, Near GEPCO Office, Sialkot, Pakistan</span>
+              <span id="footerAddress">Defence Road, Near GEPCO Office, Sialkot, Pakistan</span>
             </li>
             <li>
               <i class="bi bi-globe-americas text-info"></i> 
-              <span>Worldwide Express Delivery (USA, UK, Europe, Australia)</span>
+              <span id="footerWorldwideShipping">Worldwide Express Delivery (USA, UK, Europe, Australia)</span>
             </li>
           </ul>
         </div>
@@ -405,13 +405,13 @@
         <!-- About & Newsletter Col -->
         <div class="footer-col">
           <h4>ABOUT SNOWTOP</h4>
-          <p class="mb-3 text-light" style="font-size: 0.96rem; line-height: 1.6; color: #f3f4f6 !important;">
+          <p class="mb-3 text-light" id="footerAboutText" style="font-size: 0.96rem; line-height: 1.6; color: #f3f4f6 !important;">
             Premier manufacturer & exporter of 100% bespoke sublimated sports uniforms, compression wear, rashguards, and tournament teamwear direct from our Sialkot factory floor.
           </p>
-          <div class="d-flex gap-2 flex-wrap mb-3">
-            <span class="badge bg-light text-dark fw-bold px-2 py-1">Factory Direct</span>
-            <span class="badge bg-light text-dark fw-bold px-2 py-1">10-14 Days Turnaround</span>
-            <span class="badge bg-light text-dark fw-bold px-2 py-1">Free 3D Proofs</span>
+          <div class="d-flex gap-2 flex-wrap mb-3" id="footerBadgesWrap">
+            <span class="badge bg-light text-dark fw-bold px-2 py-1" id="footerBadge1">Factory Direct</span>
+            <span class="badge bg-light text-dark fw-bold px-2 py-1" id="footerBadge2">10-14 Days Turnaround</span>
+            <span class="badge bg-light text-dark fw-bold px-2 py-1" id="footerBadge3">Free 3D Proofs</span>
           </div>
           <form class="newsletter-form" onsubmit="event.preventDefault(); if (typeof CartStore !== 'undefined') CartStore.showToast('Thank you for subscribing to Snowtop Sports updates!'); this.reset();">
             <input type="email" class="newsletter-input" placeholder="Enter email for wholesale deals" required>
@@ -421,7 +421,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="mb-0">&copy; 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.</p>
+        <p class="mb-0" id="footerCopyrightText">&copy; 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.</p>
       </div>
     </div>
   </footer>

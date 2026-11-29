@@ -345,18 +345,22 @@
       try {
         const res = await fetch(`${AdminApp.API_BASE}/settings`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...AdminApp.getAuthHeaders()
+          },
           body: JSON.stringify(payload)
         });
 
         if (res.ok) {
           AdminApp.showAdminToast('Site & Footer settings saved to database successfully!', 'bi-check-circle-fill text-success');
         } else {
-          alert('Failed to save settings');
+          const errData = await res.json().catch(() => ({}));
+          AdminApp.showAdminToast(errData.error || 'Failed to save settings. Please ensure you are logged in.', 'bi-exclamation-triangle-fill text-danger');
         }
       } catch (err) {
         console.error('Save settings error:', err);
-        alert('Error saving settings to database');
+        AdminApp.showAdminToast('Error saving settings to database: ' + err.message, 'bi-exclamation-triangle-fill text-danger');
       } finally {
         saveBtn.disabled = false;
         saveBtn.innerHTML = '<i class="bi bi-cloud-check-fill me-2"></i> Save Site & Footer Settings';

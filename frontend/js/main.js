@@ -1033,10 +1033,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Dynamic Site Footer & Contact Info Loader (From Database)
   // ==========================================
   async function loadDynamicSiteFooter() {
-    const isUserDir = window.location.pathname.includes('/user/');
-    const apiBase = isUserDir ? '../api' : '/api';
+    function resolveApiBase() {
+      if (window.location.protocol === 'file:') return 'http://localhost:5000/api';
+      const isUserDir = window.location.pathname.includes('/user/') || window.location.pathname.endsWith('/user');
+      const host = window.location.hostname || '';
+      const port = window.location.port || '';
+      const isLocal = host === 'localhost' || host === '127.0.0.1' || host.startsWith('192.168.') || host.startsWith('10.');
+      if (isLocal && port && port !== '5000') return `http://${host}:5000/api`;
+      return isUserDir ? '../api' : '/api';
+    }
+
     try {
-      const res = await fetch(`${apiBase}/settings`);
+      const res = await fetch(`${resolveApiBase()}/settings`);
       if (!res.ok) return;
       const s = await res.json();
       if (!s) return;
@@ -1056,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const waClean = (s.whatsapp || '').replace(/[^\d]/g, '');
 
       // Phone
-      const phoneLinks = document.querySelectorAll('.footer-contact-list a[href^="tel:"], #footerPhone');
+      const phoneLinks = document.querySelectorAll('.footer-contact-list a[href^="tel:"], #footerPhone, a[href^="tel:"]');
       phoneLinks.forEach(el => {
         if (s.phone) {
           el.textContent = s.phone;
@@ -1064,8 +1072,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // WhatsApp
-      const waLinks = document.querySelectorAll('.footer-contact-list a[href*="wa.me"], #footerWhatsApp, .wa-btn');
+      // WhatsApp links across footer, social links, and contact buttons
+      const waLinks = document.querySelectorAll('.footer-contact-list a[href*="wa.me"], #footerWhatsApp, .social-links a[href*="wa.me"], a.btn-whatsapp-direct, #contactCardWhatsAppBtn, #contactBottomWhatsAppBtn, .wa-btn');
       waLinks.forEach(el => {
         if (s.whatsapp) {
           el.href = `https://wa.me/${waClean}`;
@@ -1075,8 +1083,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Email
-      const emailLinks = document.querySelectorAll('.footer-contact-list a[href^="mailto:"], #footerEmail, .social-links a[href^="mailto:"]');
+      const contactWaLink = document.getElementById('contactCardWhatsAppLink');
+      if (contactWaLink && s.whatsapp) {
+        contactWaLink.href = `https://wa.me/${waClean}`;
+        contactWaLink.textContent = s.whatsapp;
+      }
+
+      // Email links across footer, social links, and contact buttons
+      const emailLinks = document.querySelectorAll('.footer-contact-list a[href^="mailto:"], #footerEmail, .social-links a[href^="mailto:"], a.btn-email-direct, #contactCardEmailBtn');
       emailLinks.forEach(el => {
         if (s.email) {
           el.href = `mailto:${s.email}`;
@@ -1086,9 +1100,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
+      const contactEmailLink = document.getElementById('contactCardEmailLink');
+      if (contactEmailLink && s.email) {
+        contactEmailLink.href = `mailto:${s.email}`;
+        contactEmailLink.textContent = s.email;
+      }
+
       // Address
       const addressEl = document.getElementById('footerAddress') || document.querySelector('.footer-contact-list i.bi-geo-alt + span');
       if (addressEl && s.address) addressEl.textContent = s.address;
+
+      const contactCardAddress = document.getElementById('contactCardAddress');
+      if (contactCardAddress && s.address) contactCardAddress.textContent = s.address;
 
       // Worldwide Shipping
       const shippingEl = document.getElementById('footerWorldwideShipping') || document.querySelector('.footer-contact-list i.bi-globe-americas + span');
