@@ -22,6 +22,9 @@ const db = require('./config/db');
 
 const app = express();
 
+// Enable Trust Proxy for Vercel Serverless / reverse proxies
+app.set('trust proxy', 1);
+
 // Security Headers (configured to allow CDNs, fonts, and inline styles used by UI)
 app.use(helmet({
   contentSecurityPolicy: false,
@@ -36,12 +39,13 @@ if (process.env.NODE_ENV !== 'production') {
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
-// Rate Limiting Definitions
+// Rate Limiting Definitions (Configured with validate: false for Serverless / Edge proxies)
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 15, // limit each IP to 15 login requests per windowMs
   standardHeaders: true,
   legacyHeaders: false,
+  validate: false,
   message: { success: false, error: 'Too many login attempts. Please wait 15 minutes before trying again.' }
 });
 
@@ -50,6 +54,7 @@ const formSubmissionLimiter = rateLimit({
   max: 60, // 60 order / contact inquiries per 15 minutes per IP
   standardHeaders: true,
   legacyHeaders: false,
+  validate: false,
   message: { success: false, error: 'Too many requests. Please wait a moment before submitting again.' }
 });
 

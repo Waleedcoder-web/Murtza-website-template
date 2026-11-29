@@ -450,12 +450,22 @@ async function query(text, params) {
   return null;
 }
 
-const STORE_FILE = path.join(__dirname, '../db/persistent_store.json');
+const LOCAL_STORE_FILE = path.join(__dirname, '../db/persistent_store.json');
+const TMP_STORE_FILE = path.join(process.platform === 'win32' ? process.env.TEMP || 'C:\\Windows\\Temp' : '/tmp', 'persistent_store.json');
 
 function loadPersistentStore() {
   try {
-    if (fs.existsSync(STORE_FILE)) {
-      const saved = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
+    // 1. Check warm serverless container in /tmp
+    if (fs.existsSync(TMP_STORE_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(TMP_STORE_FILE, 'utf8'));
+      if (saved && typeof saved === 'object') {
+        Object.assign(fallbackStore, saved);
+        return;
+      }
+    }
+    // 2. Check bundled persistent store
+    if (fs.existsSync(LOCAL_STORE_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(LOCAL_STORE_FILE, 'utf8'));
       if (saved && typeof saved === 'object') {
         Object.assign(fallbackStore, saved);
         console.log('📦 Loaded persistent store from disk (zero data loss across restarts).');
@@ -468,11 +478,13 @@ function loadPersistentStore() {
 
 function savePersistentStore() {
   try {
-    const dir = path.dirname(STORE_FILE);
+    const dir = path.dirname(LOCAL_STORE_FILE);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(STORE_FILE, JSON.stringify(fallbackStore, null, 2), 'utf8');
+    fs.writeFileSync(LOCAL_STORE_FILE, JSON.stringify(fallbackStore, null, 2), 'utf8');
   } catch (e) {
-    // Non-fatal in read-only serverless environment
+    try {
+      fs.writeFileSync(TMP_STORE_FILE, JSON.stringify(fallbackStore, null, 2), 'utf8');
+    } catch (tmpErr) {}
   }
 }
 
