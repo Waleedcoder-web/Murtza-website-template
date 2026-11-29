@@ -10,34 +10,15 @@
  * 7. Factory Direct Order Inquiry Form with online API submission & WhatsApp fallback
  */
 
-const FALLBACK_CUSTOMIZER_PRODUCTS = [
-  { id: 1, sku: 'RG-001', name: 'Stealth Blackout Carbon Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-1.jpg' },
-  { id: 2, sku: 'RG-002', name: 'Royal Cyan & Navy Compression Top', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-2.jpg' },
-  { id: 3, sku: 'RG-003', name: 'Crimson Velocity Armor Rashguard', sport: '7v7 Football', category: '7v7 Football', image: 'assets/images/products/rashguard-3.jpg' },
-  { id: 4, sku: 'RG-004', name: 'Volt Yellow Sprint Rashguard', sport: 'American Football', category: 'American Football', image: 'assets/images/products/rashguard-4.jpg' },
-  { id: 5, sku: 'RG-005', name: 'Glacier White & Deep Navy Top', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-5.jpg' },
-  { id: 6, sku: 'RG-006', name: 'Hyper Sunset Orange Rashguard', sport: '7v7 Football', category: '7v7 Football', image: 'assets/images/products/rashguard-6.jpg' },
-  { id: 7, sku: 'RG-007', name: 'Emerald Matrix Honeycomb Top', sport: 'American Football', category: 'American Football', image: 'assets/images/products/rashguard-7.jpg' },
-  { id: 8, sku: 'RG-008', name: 'Regal Purple Tournament Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-8.jpg' },
-  { id: 9, sku: 'RG-009', name: 'Desert Sand Tactical Camo Rashguard', sport: 'Basketball', category: 'Basketball', image: 'assets/images/products/rashguard-9.jpg' },
-  { id: 10, sku: 'RG-010', name: 'Oceanic Teal & Mint Base Layer', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-10.jpg' },
-  { id: 11, sku: 'RG-011', name: 'Solar Gold & Black Striker Top', sport: '7v7 Football', category: '7v7 Football', image: 'assets/images/products/rashguard-11.jpg' },
-  { id: 12, sku: 'RG-012', name: 'Bloodline Maroon Armor Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-12.jpg' },
-  { id: 13, sku: 'RG-013', name: 'Titanium Silver & Acid Lime Top', sport: 'Basketball', category: 'Basketball', image: 'assets/images/products/rashguard-13.jpg' },
-  { id: 14, sku: 'RG-014', name: 'Cobalt Blue Cross-Trainer Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-14.jpg' },
-  { id: 15, sku: 'RG-015', name: 'Shadow Charcoal & Red Speed Top', sport: '7v7 Football', category: '7v7 Football', image: 'assets/images/products/rashguard-15.jpg' },
-  { id: 16, sku: 'RG-016', name: 'Vortex Violet Performance Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-16.jpg' },
-  { id: 17, sku: 'RG-017', name: 'Military Green Camo Tactical Top', sport: 'Basketball', category: 'Basketball', image: 'assets/images/products/rashguard-17.jpg' },
-  { id: 18, sku: 'RG-018', name: 'Electric Cyan & Magenta Duo Rashguard', sport: '7v7 Football', category: '7v7 Football', image: 'assets/images/products/rashguard-18.jpg' },
-  { id: 19, sku: 'RG-019', name: 'Pitch Black & Gold Foil Rashguard', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-19.jpg' },
-  { id: 20, sku: 'RG-020', name: 'Pure Frost Minimalist Base Layer', sport: 'Compression Wear', category: 'Compression Wear', image: 'assets/images/products/rashguard-20.jpg' }
-];
-
 const MEN_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 const WOMEN_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
-const ADMIN_WHATSAPP = '923040999605';
-const COMPANY_NAME = 'Snowtop Sports';
-const ADMIN_EMAIL = 'snowtopsports@gmail.com';
+
+// Dynamic settings loaded from API
+let liveSettings = {
+  whatsapp: '',
+  company_name: 'Snowtop Sports',
+  email: ''
+};
 
 let currentProduct = null;
 let allProducts = [];
@@ -327,7 +308,9 @@ ${notes}
 *Page URL:* ${window.location.href}
 _Sent via Snowtop Sports Customizer Studio_`;
 
-  window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  const waTarget = liveSettings.whatsapp ? liveSettings.whatsapp.replace(/[^0-9]/g, '') : '';
+  const waUrl = waTarget ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}` : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
 }
 
 // 7. Direct Inquiry & Order Confirmation Form Submission
@@ -357,7 +340,32 @@ async function handleInquirySubmit(e) {
   const fitText = (selectedGender === 'women') ? "Women's Cut" : "Men / Unisex";
   const prodName = currentProduct ? currentProduct.name : 'Custom Sublimated Uniform';
   const prodSku = currentProduct ? (currentProduct.sku || 'PRO-CUSTOM') : 'PRO-CUSTOM';
-  const artworkStatus = attachedFile ? `Yes (${attachedFile.name})` : 'None';
+  let uploadedArtworkUrl = '';
+
+  if (attachedFile) {
+    try {
+      submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Uploading Team Artwork...`;
+      const base64Data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(attachedFile);
+      });
+      const uploadRes = await fetch(`${getApiBase()}/upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: base64Data, filename: attachedFile.name })
+      });
+      if (uploadRes.ok) {
+        const uData = await uploadRes.json();
+        uploadedArtworkUrl = uData.url || '';
+      }
+    } catch (uErr) {
+      console.warn('Artwork upload warning:', uErr);
+    }
+  }
+
+  const artworkStatus = attachedFile ? `Yes (${attachedFile.name})${uploadedArtworkUrl ? ' - Uploaded: ' + uploadedArtworkUrl : ''}` : 'None';
 
   let orderNumber = 'PO-' + Math.floor(100000 + Math.random() * 900000);
 
@@ -460,7 +468,8 @@ ${notes}
 Please confirm production schedule and factory wholesale invoice!`;
 
   if (modalWhatsAppBtn) {
-    modalWhatsAppBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(fullWaMessage)}`;
+    const waTarget = liveSettings.whatsapp ? liveSettings.whatsapp.replace(/[^0-9]/g, '') : '';
+    modalWhatsAppBtn.href = waTarget ? `https://wa.me/${waTarget}?text=${encodeURIComponent(fullWaMessage)}` : `https://api.whatsapp.com/send?text=${encodeURIComponent(fullWaMessage)}`;
   }
 
   // Show Modal
@@ -484,12 +493,17 @@ function selectProduct(product, updateUrl = true) {
   const catEl = document.getElementById('customizerProductCategory');
   const sportTag = document.getElementById('headerSportTag');
   const imgEl = document.getElementById('customizerProductImg');
+  const spinnerEl = document.getElementById('customizerImgSpinner');
 
   if (nameEl) nameEl.textContent = product.name.toUpperCase();
   if (skuEl) skuEl.textContent = `SKU: ${product.sku || 'PRO-' + product.id}`;
-  if (catEl) catEl.textContent = (product.sport || product.category || 'Compression Wear').toUpperCase();
+  if (catEl) catEl.textContent = (product.sport || product.category || 'Athletic Wear').toUpperCase();
   if (sportTag) sportTag.textContent = (product.sport || 'CUSTOM SPORTSWEAR').toUpperCase();
-  if (imgEl) imgEl.src = resolvedImg;
+  if (imgEl) {
+    imgEl.src = resolvedImg;
+    imgEl.style.display = 'block';
+  }
+  if (spinnerEl) spinnerEl.style.display = 'none';
 
   if (updateUrl && history.replaceState) {
     const url = new URL(window.location);
@@ -569,47 +583,75 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Initialize Country selector and real-time validation listeners
   initCountrySelector();
 
-  // Fetch product list
+  // Load site settings dynamically from API
+  try {
+    const setRes = await fetch(`${getApiBase()}/settings`);
+    if (setRes.ok) {
+      const setData = await setRes.json();
+      if (setData) {
+        liveSettings.whatsapp = setData.whatsapp || setData.phone || '';
+        liveSettings.company_name = setData.company_name || 'Snowtop Sports';
+        liveSettings.email = setData.email || '';
+      }
+    }
+  } catch (err) {
+    console.warn('Could not load site settings from API', err);
+  }
+
+  // Fetch product list directly from database API
   try {
     const res = await fetch(`${getApiBase()}/products`);
     if (res.ok) {
       const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         allProducts = data;
       }
     }
   } catch (err) {
-    console.warn('Using fallback products', err);
-  }
-
-  if (allProducts.length === 0) {
-    allProducts = FALLBACK_CUSTOMIZER_PRODUCTS;
+    console.error('Error loading products from database:', err);
   }
 
   // Populate Switcher Strip
+  const countLabel = document.getElementById('styleCountLabel');
+  if (countLabel) countLabel.textContent = `${allProducts.length} Pro Styles`;
+
   const switcherContainer = document.getElementById('customizerProductSwitcher');
   if (switcherContainer) {
-    switcherContainer.innerHTML = allProducts.map(p => {
-      const img = resolveAssetUrl(p.image);
-      return `
-        <div class="product-mini-select-card" data-id="${p.id}" onclick="selectProductFromCard('${p.id}')">
-          <img src="${img}" alt="${p.name}" style="width: 100%; height: 85px; object-fit: contain; margin-bottom: 6px;">
-          <div class="fw-bold text-dark text-truncate small" style="font-size: 0.76rem;">${p.name}</div>
-          <span class="badge bg-light text-muted border text-uppercase" style="font-size: 0.64rem;">${p.sport || 'Pro'}</span>
-        </div>
-      `;
-    }).join('');
+    if (allProducts.length > 0) {
+      switcherContainer.innerHTML = allProducts.map(p => {
+        const img = resolveAssetUrl(p.image);
+        return `
+          <div class="product-mini-select-card" data-id="${p.id}" onclick="selectProductFromCard('${p.id}')">
+            <img src="${img}" alt="${p.name}" style="width: 100%; height: 85px; object-fit: contain; margin-bottom: 6px;">
+            <div class="fw-bold text-dark text-truncate small" style="font-size: 0.76rem;">${p.name}</div>
+            <span class="badge bg-light text-muted border text-uppercase" style="font-size: 0.64rem;">${p.sport || 'Pro'}</span>
+          </div>
+        `;
+      }).join('');
+    } else {
+      switcherContainer.innerHTML = '<div class="text-muted small py-3 px-2">No customizer products found in database.</div>';
+    }
   }
 
-  // Initial Product selection from URL ?id=X
+  // Initial Product selection from URL ?id=X or first product
   const urlParams = new URLSearchParams(window.location.search);
   const idParam = urlParams.get('id');
-  let targetProduct = allProducts[0];
-  if (idParam) {
+  let targetProduct = allProducts.length > 0 ? allProducts[0] : null;
+  if (idParam && allProducts.length > 0) {
     const match = allProducts.find(p => String(p.id) === String(idParam));
     if (match) targetProduct = match;
   }
-  selectProduct(targetProduct, false);
+
+  if (targetProduct) {
+    selectProduct(targetProduct, false);
+  } else {
+    const nameEl = document.getElementById('customizerProductName');
+    if (nameEl) nameEl.textContent = 'NO PRODUCTS AVAILABLE IN DATABASE';
+    const skuEl = document.getElementById('customizerProductSku');
+    if (skuEl) skuEl.textContent = 'SKU: --';
+    const imgEl = document.getElementById('customizerProductImg');
+    if (imgEl) imgEl.style.display = 'none';
+  }
 });
 
 // Card click wrapper

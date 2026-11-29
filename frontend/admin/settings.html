@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Settings & Footer Configuration - Snowtop Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-black.png">
+
+  <!-- CSS Dependencies -->
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <!-- Auth Guard Script (protects page from unauthorized access) -->
+  <script src="../js/admin-auth.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- Sticky Top Navbar -->
+  <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
+      <!-- Brand Logo -->
+      <a class="admin-brand" href="index.html">
+        <img src="../assets/images/logo-white.png" alt="Snowtop Sports">
+        <span>ADMIN</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggler -->
+      <button class="navbar-toggler admin-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarContent" aria-controls="adminNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <!-- Navigation Links & Actions -->
+      <div class="collapse navbar-collapse admin-navbar-collapse" id="adminNavbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+          <li class="nav-item">
+            <a class="admin-nav-link" href="index.html">
+              <i class="bi bi-grid-1x2-fill"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="products.html">
+              <i class="bi bi-tag-fill"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="categories.html">
+              <i class="bi bi-tags-fill"></i>
+              <span>Categories</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="offers.html">
+              <i class="bi bi-images"></i>
+              <span>Banners & Offers</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="messages.html">
+              <i class="bi bi-chat-dots-fill"></i>
+              <span>Inquiries</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="orders.html">
+              <i class="bi bi-box-seam-fill"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link active" href="settings.html">
+              <i class="bi bi-gear-fill"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side User Avatar Profile & Storefront Link -->
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0 flex-nowrap">
+          <a href="../user/index.html" target="_blank" class="btn-glass btn-sm d-flex align-items-center gap-1 px-3 text-nowrap" title="Open Storefront in New Tab">
+            <i class="bi bi-box-arrow-up-right"></i>
+            <span>Storefront</span>
+          </a>
+
+          <!-- User Profile Dropdown with Logout -->
+          <div class="dropdown admin-profile-dropdown">
+            <button class="btn admin-avatar-btn dropdown-toggle d-flex align-items-center gap-2 p-1 pe-2" type="button" id="adminUserMenu" data-bs-toggle="dropdown" aria-expanded="false">
+              <div class="admin-avatar-icon">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <span class="admin-username-pill d-none d-sm-inline admin-user-display">Admin</span>
+              <i class="bi bi-chevron-down small opacity-75"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end admin-dropdown-dark shadow-lg border-0 mt-2" aria-labelledby="adminUserMenu">
+              <li class="px-3 py-2 border-bottom border-secondary-subtle">
+                <div class="fw-bold text-white small admin-user-display">Administrator</div>
+                <div class="badge bg-success-subtle text-success mt-1 admin-role-display" style="font-size: 0.68rem;">Administrator</div>
+              </li>
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="../user/index.html" target="_blank">
+                  <i class="bi bi-shop text-info"></i>
+                  <span>View Storefront</span>
+                </a>
+              </li>
+              <li><hr class="dropdown-divider border-secondary my-1"></li>
+              <li>
+                <button type="button" class="dropdown-item py-2 text-danger d-flex align-items-center gap-2" onclick="logoutAdmin()">
+                  <i class="bi bi-box-arrow-right"></i>
+                  <span>Log Out</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-Width Content Container -->
+  <main class="admin-page-container">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
+      <!-- Page Header -->
+      <div class="admin-page-header">
+        <div>
+          <h3 class="fw-bold mb-1 text-dark">Storefront & System Settings</h3>
+          <p class="text-muted small mb-0">Update footer contact info, working hours, company profile & admin credentials stored in database</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-glass btn-sm" onclick="loadSettings()">
+            <i class="bi bi-arrow-repeat"></i> Reload Settings
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Left Column: Site Info & Footer Form -->
+        <div class="col-lg-8">
+          <form id="settingsForm" onsubmit="handleSaveSettings(event)">
+            <!-- Card 1: Contact & Communication -->
+            <div class="admin-card mb-4 animate-fade-in-up delay-1">
+              <div class="admin-card-header">
+                <div>
+                  <h5 class="fw-bold mb-1"><i class="bi bi-telephone-outbound text-primary me-2"></i>Contact Channels & Location</h5>
+                  <span class="text-muted small">Controls phone, WhatsApp, email, and factory address across the entire website</span>
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Customer Support Phone</label>
+                    <input type="text" class="form-control form-control-glass" id="setPhone" placeholder="+92 304 0999605" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">WhatsApp Direct Number</label>
+                    <input type="text" class="form-control form-control-glass" id="setWhatsApp" placeholder="+92 304 0999605" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Official Contact Email</label>
+                    <input type="email" class="form-control form-control-glass" id="setEmail" placeholder="snowtopsports@gmail.com" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Store / Brand Name</label>
+                    <input type="text" class="form-control form-control-glass" id="setSiteName" placeholder="Snowtop Sports">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold text-dark">Factory Physical Address</label>
+                    <input type="text" class="form-control form-control-glass" id="setAddress" placeholder="Defence Road, Near GEPCO Office, Sialkot, Pakistan" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold text-dark">Worldwide Shipping Statement</label>
+                    <input type="text" class="form-control form-control-glass" id="setShipping" placeholder="Worldwide Express Delivery (USA, UK, Europe, Australia)">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Schedule & Timings -->
+            <div class="admin-card mb-4 animate-fade-in-up delay-2">
+              <div class="admin-card-header">
+                <div>
+                  <h5 class="fw-bold mb-1"><i class="bi bi-clock-history text-warning me-2"></i>Factory Timings & Schedule</h5>
+                  <span class="text-muted small">Controls the Working Hours schedule column in the website footer</span>
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Weekday Production Hours</label>
+                    <input type="text" class="form-control form-control-glass" id="setHoursWeekday" placeholder="Monday – Saturday: 09:00 – 20:00 PKT" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Weekend Schedule</label>
+                    <input type="text" class="form-control form-control-glass" id="setHoursWeekend" placeholder="Sunday: Production Only" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">WhatsApp Online Support Hours</label>
+                    <input type="text" class="form-control form-control-glass" id="setSupportHours" placeholder="WhatsApp Support: 24/7 Available" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold text-dark">Order Dispatch Cycle</label>
+                    <input type="text" class="form-control form-control-glass" id="setDispatchInfo" placeholder="Order Dispatch: Worldwide Daily" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: About Text & Badges -->
+            <div class="admin-card mb-4 animate-fade-in-up delay-3">
+              <div class="admin-card-header">
+                <div>
+                  <h5 class="fw-bold mb-1"><i class="bi bi-info-circle text-info me-2"></i>About Us & Trust Badges</h5>
+                  <span class="text-muted small">Footer company bio paragraph and guarantee tags</span>
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold text-dark">About Company Bio</label>
+                  <textarea class="form-control form-control-glass" rows="3" id="setAboutText" required placeholder="Premier manufacturer & exporter of 100% bespoke sublimated sports uniforms..."></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">Badge 1</label>
+                    <input type="text" class="form-control form-control-glass" id="setBadge1" placeholder="Factory Direct">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">Badge 2</label>
+                    <input type="text" class="form-control form-control-glass" id="setBadge2" placeholder="10-14 Days Turnaround">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">Badge 3</label>
+                    <input type="text" class="form-control form-control-glass" id="setBadge3" placeholder="Free 3D Proofs">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold text-dark">Footer Copyright Text</label>
+                  <input type="text" class="form-control form-control-glass" id="setCopyright" placeholder="© 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.">
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button Bar -->
+            <div class="d-flex justify-content-end mb-5">
+              <button type="submit" class="btn-glass btn-glass-primary btn-shimmer px-4 py-2 fw-bold" id="saveSettingsBtn">
+                <i class="bi bi-cloud-check-fill me-2"></i> Save Site & Footer Settings
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Admin Password Security Card -->
+        <div class="col-lg-4">
+          <div class="admin-card animate-fade-in-up delay-2">
+            <div class="admin-card-header">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="bi bi-shield-lock-fill text-danger me-2"></i>Admin Security</h5>
+                <span class="text-muted small">Update master account password securely</span>
+              </div>
+            </div>
+            <div class="p-4">
+              <form id="passwordForm" onsubmit="handleChangePassword(event)">
+                <div class="alert alert-light border small text-muted mb-3">
+                  <i class="bi bi-shield-check text-success me-1"></i> Passwords are protected using salted PBKDF2 cryptographic hashing.
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold text-dark">Current Password</label>
+                  <input type="password" class="form-control form-control-glass" id="currPassword" required placeholder="Enter current password">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold text-dark">New Password</label>
+                  <input type="password" class="form-control form-control-glass" id="newPassword" minlength="8" required placeholder="Minimum 8 characters">
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold text-dark">Confirm New Password</label>
+                  <input type="password" class="form-control form-control-glass" id="confirmPassword" minlength="8" required placeholder="Re-type new password">
+                </div>
+                <button type="submit" class="btn-glass btn-glass-primary w-100 py-2 fw-bold" id="changePassBtn">
+                  <i class="bi bi-key-fill me-1"></i> Update Admin Password
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSettings();
+    });
+
+    async function loadSettings() {
+      try {
+        const res = await fetch(`${AdminApp.API_BASE}/settings`);
+        if (res.ok) {
+          const s = await res.json();
+          document.getElementById('setSiteName').value = s.site_name || 'Snowtop Sports';
+          document.getElementById('setPhone').value = s.phone || '+92 304 0999605';
+          document.getElementById('setWhatsApp').value = s.whatsapp || '+92 304 0999605';
+          document.getElementById('setEmail').value = s.email || 'snowtopsports@gmail.com';
+          document.getElementById('setAddress').value = s.address || 'Defence Road, Near GEPCO Office, Sialkot, Pakistan';
+          document.getElementById('setShipping').value = s.worldwide_shipping || 'Worldwide Express Delivery (USA, UK, Europe, Australia)';
+          document.getElementById('setHoursWeekday').value = s.working_hours_weekday || 'Monday – Saturday: 09:00 – 20:00 PKT';
+          document.getElementById('setHoursWeekend').value = s.working_hours_weekend || 'Sunday: Production Only';
+          document.getElementById('setSupportHours').value = s.support_hours || 'WhatsApp Support: 24/7 Available';
+          document.getElementById('setDispatchInfo').value = s.dispatch_info || 'Order Dispatch: Worldwide Daily';
+          document.getElementById('setAboutText').value = s.about_text || 'Premier manufacturer & exporter of 100% bespoke sublimated sports uniforms...';
+          document.getElementById('setBadge1').value = s.factory_badge || 'Factory Direct';
+          document.getElementById('setBadge2').value = s.turnaround_badge || '10-14 Days Turnaround';
+          document.getElementById('setBadge3').value = s.proofs_badge || 'Free 3D Proofs';
+          document.getElementById('setCopyright').value = s.copyright_text || '© 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.';
+        }
+      } catch (err) {
+        console.error('Failed to load settings:', err);
+      }
+    }
+
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveSettingsBtn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving to Database...';
+
+      const payload = {
+        site_name: document.getElementById('setSiteName').value.trim(),
+        phone: document.getElementById('setPhone').value.trim(),
+        whatsapp: document.getElementById('setWhatsApp').value.trim(),
+        email: document.getElementById('setEmail').value.trim(),
+        address: document.getElementById('setAddress').value.trim(),
+        worldwide_shipping: document.getElementById('setShipping').value.trim(),
+        working_hours_weekday: document.getElementById('setHoursWeekday').value.trim(),
+        working_hours_weekend: document.getElementById('setHoursWeekend').value.trim(),
+        support_hours: document.getElementById('setSupportHours').value.trim(),
+        dispatch_info: document.getElementById('setDispatchInfo').value.trim(),
+        about_text: document.getElementById('setAboutText').value.trim(),
+        factory_badge: document.getElementById('setBadge1').value.trim(),
+        turnaround_badge: document.getElementById('setBadge2').value.trim(),
+        proofs_badge: document.getElementById('setBadge3').value.trim(),
+        copyright_text: document.getElementById('setCopyright').value.trim()
+      };
+
+      try {
+        const res = await fetch(`${AdminApp.API_BASE}/settings`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          AdminApp.showAdminToast('Site & Footer settings saved to database successfully!', 'bi-check-circle-fill text-success');
+        } else {
+          alert('Failed to save settings');
+        }
+      } catch (err) {
+        console.error('Save settings error:', err);
+        alert('Error saving settings to database');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i class="bi bi-cloud-check-fill me-2"></i> Save Site & Footer Settings';
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const currPass = document.getElementById('currPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+      const passBtn = document.getElementById('changePassBtn');
+
+      if (newPass !== confirmPass) {
+        alert('New passwords do not match. Please re-enter.');
+        return;
+      }
+
+      passBtn.disabled = true;
+      passBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Updating...';
+
+      const token = localStorage.getItem('snowtop_admin_token') || sessionStorage.getItem('snowtop_admin_token');
+      const userStr = localStorage.getItem('snowtop_admin_user') || sessionStorage.getItem('snowtop_admin_user');
+      let userEmail = '';
+      if (userStr) {
+        try { userEmail = JSON.parse(userStr).email || ''; } catch(e){}
+      }
+      if (!userEmail && token) {
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          userEmail = payload.email || '';
+        } catch(e){}
+      }
+
+      try {
+        const res = await fetch(`${AdminApp.API_BASE}/auth/change-password`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            email: userEmail,
+            current_password: currPass,
+            new_password: newPass
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          AdminApp.showAdminToast('Admin password updated successfully!', 'bi-shield-check text-success');
+          document.getElementById('passwordForm').reset();
+        } else {
+          alert(data.error || 'Failed to update password');
+        }
+      } catch (err) {
+        console.error('Password change error:', err);
+        alert('Error changing password');
+      } finally {
+        passBtn.disabled = false;
+        passBtn.innerHTML = '<i class="bi bi-key-fill me-1"></i> Update Admin Password';
+      }
+    }
+  </script>
+</body>
+</html>

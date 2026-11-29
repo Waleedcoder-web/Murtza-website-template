@@ -316,7 +316,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
                 <span class="text-muted small text-uppercase fw-bold d-block">Official Production Order #</span>
-                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">PO-849201</span>
+                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">--</span>
               </div>
               <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
                 <i class="bi bi-clock-history me-1"></i> Factory Job Ticket Active
@@ -587,6 +587,60 @@
 
       let orderNumber = 'PO-' + Math.floor(100000 + Math.random() * 900000);
 
+      // Async file uploads for mockups and roster
+      let uploadedMockupUrls = [];
+      const mockupInput = document.getElementById('mockupFileInput');
+      if (mockupInput && mockupInput.files && mockupInput.files.length > 0) {
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Uploading Mockup Files...`;
+        for (const file of Array.from(mockupInput.files)) {
+          try {
+            const base64 = await new Promise((res, rej) => {
+              const reader = new FileReader();
+              reader.onload = () => res(reader.result);
+              reader.onerror = rej;
+              reader.readAsDataURL(file);
+            });
+            const upRes = await fetch(`${getApiBase()}/upload`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: base64, filename: file.name })
+            });
+            if (upRes.ok) {
+              const upData = await upRes.json();
+              if (upData.url) uploadedMockupUrls.push(upData.url);
+            }
+          } catch(e) {
+            console.warn('Mockup upload notice:', e);
+          }
+        }
+      }
+
+      let uploadedRosterUrl = '';
+      const rosterInput = document.getElementById('rosterFileInput');
+      if (rosterInput && rosterInput.files && rosterInput.files.length > 0) {
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Uploading Team Roster Document...`;
+        try {
+          const file = rosterInput.files[0];
+          const base64 = await new Promise((res, rej) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result);
+            reader.onerror = rej;
+            reader.readAsDataURL(file);
+          });
+          const upRes = await fetch(`${getApiBase()}/upload`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: base64, filename: file.name })
+          });
+          if (upRes.ok) {
+            const upData = await upRes.json();
+            if (upData.url) uploadedRosterUrl = upData.url;
+          }
+        } catch(e) {
+          console.warn('Roster upload notice:', e);
+        }
+      }
+
       try {
         const orderPayload = {
           customer_name: fullName,
@@ -597,7 +651,7 @@
           delivery_date: deliveryDate,
           items_count: quantity,
           total: 0,
-          notes: `Org/School: ${org}\nCountry: ${countryName}\nDelivery Address:\n${address}\nTeam Colors: ${colors}\nRequired Date: ${deliveryDate}\nSales Rep: ${salesRep}\nAttached Mockups: ${mockupFilesCount}\nRoster File: ${rosterFileName || 'None'}\n\nSpecifications:\n${notes}`
+          notes: `Org/School: ${org}\nCountry: ${countryName}\nDelivery Address:\n${address}\nTeam Colors: ${colors}\nRequired Date: ${deliveryDate}\nSales Rep: ${salesRep}\nAttached Mockups: ${mockupFilesCount}${uploadedMockupUrls.length > 0 ? ` [URLs: ${uploadedMockupUrls.join(', ')}]` : ''}\nRoster File: ${rosterFileName || 'None'}${uploadedRosterUrl ? ` [URL: ${uploadedRosterUrl}]` : ''}\n\nSpecifications:\n${notes}`
         };
 
         const res = await fetch(`${getApiBase()}/orders`, {

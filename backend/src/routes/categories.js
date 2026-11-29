@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth } = require('../middleware/auth');
 
 // Helper to generate URL-friendly slug
 function generateSlug(text) {
@@ -72,8 +73,8 @@ router.get('/:id', async (req, res) => {
   return res.status(404).json({ error: 'Category not found' });
 });
 
-// CREATE a category
-router.post('/', async (req, res) => {
+// CREATE a category (Requires Admin Auth)
+router.post('/', requireAuth, async (req, res) => {
   const { name, description, image } = req.body;
   if (!name || !name.trim()) {
     return res.status(400).json({ error: 'Category name is required' });
@@ -115,11 +116,12 @@ router.post('/', async (req, res) => {
   };
   db.fallbackStore.categories = db.fallbackStore.categories || [];
   db.fallbackStore.categories.push(newCat);
+  if (db.savePersistentStore) db.savePersistentStore();
   return res.status(201).json(newCat);
 });
 
-// UPDATE a category
-router.put('/:id', async (req, res) => {
+// UPDATE a category (Requires Admin Auth)
+router.put('/:id', requireAuth, async (req, res) => {
   const id = parseInt(req.params.id, 10);
   const { name, description, image, is_active } = req.body;
 
@@ -194,14 +196,15 @@ router.put('/:id', async (req, res) => {
         });
       }
 
+      if (db.savePersistentStore) db.savePersistentStore();
       return res.json(cat);
     }
   }
   return res.status(404).json({ error: 'Category not found' });
 });
 
-// DELETE a category (with CASCADE deletion of related products)
-router.delete('/:id', async (req, res) => {
+// DELETE a category (Requires Admin Auth)
+router.delete('/:id', requireAuth, async (req, res) => {
   const id = parseInt(req.params.id, 10);
   try {
     const catRes = await db.query('SELECT * FROM categories WHERE id = $1', [id]);
@@ -219,6 +222,7 @@ router.delete('/:id', async (req, res) => {
 
       // Delete category row from Neon database
       const result = await db.query('DELETE FROM categories WHERE id = $1 RETURNING *', [id]);
+      if (db.savePersistentStore) db.savePersistentStore();
       return res.json({
         success: true,
         message: `Category "${cat.name}" and ${prodDelRes.rows.length} associated product(s) deleted.`,
@@ -251,6 +255,7 @@ router.delete('/:id', async (req, res) => {
         deletedProductsCount = initialLen - db.fallbackStore.products.length;
       }
 
+      if (db.savePersistentStore) db.savePersistentStore();
       return res.json({
         success: true,
         message: `Category "${removedCat.name}" and ${deletedProductsCount} associated product(s) deleted.`,

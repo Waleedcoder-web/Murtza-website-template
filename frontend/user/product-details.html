@@ -278,11 +278,11 @@
         <!-- Details & Order Col -->
         <div class="col-lg-6 anim-fade-up delay-1">
           <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-            <span class="badge bg-black text-white px-3 py-2 text-uppercase shadow-sm" id="detailSport">PRO SPORTSWEAR</span>
-            <span class="badge bg-light text-dark border px-3 py-2 text-uppercase" id="detailSku">SKU: PRO-001</span>
+            <span class="badge bg-black text-white px-3 py-2 text-uppercase shadow-sm" id="detailSport">Loading...</span>
+            <span class="badge bg-light text-dark border px-3 py-2 text-uppercase" id="detailSku">SKU: --</span>
           </div>
           
-          <h1 class="display-6 fw-bold mb-2 text-uppercase tracking-tight" id="detailTitle">CUSTOM SPORTS UNIFORM</h1>
+          <h1 class="display-6 fw-bold mb-2 text-uppercase tracking-tight" id="detailTitle"><span class="spinner-border spinner-border-sm me-2"></span>Loading Product...</h1>
           
           <div class="d-flex align-items-center gap-2 mb-3">
             <div class="text-warning">
@@ -296,7 +296,7 @@
           </div>
 
           <p class="text-muted mb-4" id="detailDescription" style="line-height: 1.6;">
-            Engineered with ultra-breathable moisture-management poly-spandex mesh. Features 4-way stretch capability, heat-pressed flatlock seams, and fade-resistant full dye sublimation printing.
+            Loading authentic product specifications from database...
           </p>
 
           <!-- 1. Gender Selection (Men / Unisex vs Women) -->
@@ -652,7 +652,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
                 <span class="text-muted small text-uppercase fw-bold d-block">Order Reference Number</span>
-                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">PO-849201</span>
+                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">--</span>
               </div>
               <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
                 <i class="bi bi-clock-history me-1"></i> Factory Ticket Generated
@@ -1159,6 +1159,28 @@ Please confirm production schedule and factory wholesale invoice!`;
       return clean;
     }
 
+    function showProductNotFound() {
+      const row = document.querySelector('.product-details-section .row');
+      if (row) {
+        row.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <div class="p-5 bg-light rounded-4 border mx-auto" style="max-width: 600px;">
+              <i class="bi bi-box-seam display-1 text-muted mb-3 d-block"></i>
+              <h2 class="fw-bold mb-2">Product Not Found</h2>
+              <p class="text-muted mb-4">The gear or uniform item you are looking for does not exist or has been removed from our catalog.</p>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="catalogue.html" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">Browse Catalogue</a>
+                <a href="customizer.html" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold">Customizer</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (document.getElementById('breadcrumbProductName')) {
+        document.getElementById('breadcrumbProductName').textContent = 'Not Found';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       // Initialize Country selector & validation listeners
       initCountrySelector();
@@ -1173,7 +1195,7 @@ Please confirm production schedule and factory wholesale invoice!`;
         const res = await fetch(`${getApiBase()}/products/${id}`);
         if (res.ok) {
           const product = await res.json();
-          if (product) {
+          if (product && product.id) {
             currentProduct = product;
             
             document.title = `${product.name} - Snowtop Sports Details`;
@@ -1232,10 +1254,15 @@ Please confirm production schedule and factory wholesale invoice!`;
             }
             
             updateOrderUrls();
+          } else {
+            showProductNotFound();
           }
+        } else {
+          showProductNotFound();
         }
       } catch (e) {
         console.warn('Could not fetch product from API', e);
+        showProductNotFound();
       }
     });
   </script>

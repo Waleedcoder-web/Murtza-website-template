@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request Team Website - Snowtop Sports</title>
+  <title>Request Team Website & Portal - Snowtop Sports</title>
   <link rel="icon" type="image/png" href="../assets/images/logo-black.png">
 
   <!-- CSS Dependencies -->
@@ -15,17 +15,125 @@
 </head>
 <body class="bg-light">
 
-  
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo">
+        <img src="../assets/images/logo-black.png" alt="Snowtop Sports">
+      </a>
+      <nav class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="catalogue.html" class="nav-link">Catalogue</a></li>
+        <li class="nav-item"><a href="customizer.html" class="nav-link">Customizer</a></li>
+        <li class="nav-item"><a href="placeorder.html" class="nav-link">Place Order</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="faqs.html" class="nav-link">FAQs</a></li>
+      </nav>
+      <div class="nav-actions">
+        <button class="action-icon-btn trigger-search-modal" title="Search"><i class="bi bi-search"></i></button>
+        <a href="customizer.html" class="btn-header-cta d-none d-lg-inline-block">Customize Now</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle"><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
+      <button class="close-cart-btn" id="closeMobileDrawer">&times;</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="catalogue.html" class="nav-link">Catalogue</a></li>
+      <li><a href="customizer.html" class="nav-link">Uniform Customizer</a></li>
+      <li><a href="placeorder.html" class="nav-link">Place Team Order</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="faqs.html" class="nav-link">FAQs</a></li>
+    </ul>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white py-3 border-bottom">
+    <div class="full-container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-dark text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item active fw-bold" aria-current="page">Request Team Website</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header Banner -->
+  <section class="py-5 text-center text-white" style="background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0b0f17 100%);">
+    <div class="container py-4">
+      <span class="badge bg-white text-dark px-3 py-2 text-uppercase fw-bold rounded-pill mb-3">Custom Team Web Portal</span>
+      <h1 class="display-5 fw-black text-uppercase">Request Dedicated Team Portal</h1>
+      <p class="lead text-white-50 mx-auto mb-0" style="max-width: 650px;">
+        Empower your club, league, or school with a custom-branded merchandise ordering portal.
+      </p>
+    </div>
+  </section>
+
+  <!-- Request Form Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="p-4 p-md-5 bg-white border rounded-4 shadow-sm">
+            <h4 class="fw-bold mb-4 text-uppercase border-bottom pb-2">Organization & Portal Details</h4>
+
+            <form id="teamWebsiteForm" onsubmit="handleWebsiteRequestSubmit(event)">
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Full Name *</label>
+                  <input type="text" class="form-control" id="webName" placeholder="e.g. Coach David Ramirez" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Official Email *</label>
+                  <input type="email" class="form-control" id="webEmail" placeholder="e.g. david@westcoast.org" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Phone / WhatsApp</label>
+                  <input type="tel" class="form-control" id="webPhone" placeholder="e.g. +1 (555) 000-0000">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Club / Organization Name *</label>
+                  <input type="text" class="form-control" id="webOrg" placeholder="e.g. West Coast Elite Athletics" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Primary Sport</label>
+                  <select class="form-select" id="webSport">
+                    <option value="7v7 Football">7v7 Football</option>
+                    <option value="American Football">American Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Baseball">Baseball</option>
+                    <option value="Soccer">Soccer</option>
+                    <option value="Ice Hockey">Ice Hockey</option>
+                    <option value="Multi-Sport / Other">Multi-Sport / Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-uppercase">Estimated Athletes / Roster Size</label>
+                  <input type="text" class="form-control" id="webRoster" placeholder="e.g. 50-100 Players">
+                </div>
                 <div class="col-12">
-                  <label class="form-label small fw-bold text-uppercase">Project Details & Budget</label>
-                  <textarea class="form-control" rows="4" placeholder="Tell us about your organization's vision, launch deadlines, and requirements..."></textarea>
+                  <label class="form-label small fw-bold text-uppercase">Project Details & Vision</label>
+                  <textarea class="form-control" id="webDetails" rows="4" placeholder="Tell us about your team colors, required apparel, launch deadlines, and requirements..." required></textarea>
                 </div>
               </div>
 
               <div class="text-center">
-                <button type="submit" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase fs-5">
+                <button type="submit" id="webSubmitBtn" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase fs-5">
                   Submit Website Consultation Request
                 </button>
+              </div>
+
+              <div id="webSuccessAlert" class="alert alert-success mt-4 d-none rounded-3 text-start" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span>Thank you! Your website consultation request has been submitted. Our digital web team will contact you shortly.</span>
               </div>
             </form>
           </div>
@@ -34,7 +142,7 @@
     </div>
   </section>
 
-      <!-- Main Footer -->
+  <!-- Main Footer -->
   <footer class="main-footer">
     <div class="full-container">
       <div class="footer-top">
@@ -54,10 +162,10 @@
         <div class="footer-col">
           <h4>WORKING HOURS</h4>
           <ul class="schedule-list">
-            <li><span>Monday – Saturday</span> <strong class="text-white">09:00 – 20:00 PKT</strong></li>
-            <li><span>Sunday</span> <span class="text-secondary">Production Only</span></li>
-            <li><span>WhatsApp Support</span> <span class="text-success fw-bold">24/7 Available</span></li>
-            <li><span>Order Dispatch</span> <strong class="text-white">Worldwide Daily</strong></li>
+            <li><span>Monday – Saturday</span> <strong class="text-white" id="footerHoursWeekday">09:00 – 20:00 PKT</strong></li>
+            <li><span>Sunday</span> <span class="text-secondary" id="footerHoursWeekend">Production Only</span></li>
+            <li><span>WhatsApp Support</span> <span class="text-success fw-bold" id="footerSupportHours">24/7 Available</span></li>
+            <li><span>Order Dispatch</span> <strong class="text-white" id="footerDispatchInfo">Worldwide Daily</strong></li>
           </ul>
         </div>
 
@@ -67,53 +175,92 @@
           <ul class="footer-contact-list">
             <li>
               <i class="bi bi-telephone text-white"></i> 
-              <a href="tel:+923040999605" class="text-light text-decoration-none">+92 304 0999605</a>
+              <a href="tel:+923040999605" class="text-light text-decoration-none" id="footerPhone">+92 304 0999605</a>
             </li>
             <li>
               <i class="bi bi-whatsapp text-success"></i> 
-              <a href="https://wa.me/923040999605" target="_blank" class="text-light text-decoration-none">+92 304 0999605 (WhatsApp)</a>
+              <a href="https://wa.me/923040999605" target="_blank" class="text-light text-decoration-none" id="footerWhatsApp">+92 304 0999605 (WhatsApp)</a>
             </li>
             <li>
               <i class="bi bi-envelope text-white"></i> 
-              <a href="mailto:snowtopsports@gmail.com" class="text-light text-decoration-none">snowtopsports@gmail.com</a>
+              <a href="mailto:snowtopsports@gmail.com" class="text-light text-decoration-none" id="footerEmail">snowtopsports@gmail.com</a>
             </li>
             <li>
               <i class="bi bi-geo-alt text-danger"></i> 
-              <span>Defence Road, Near GEPCO Office, Sialkot, Pakistan</span>
+              <span id="footerAddress">Defence Road, Near GEPCO Office, Sialkot, Pakistan</span>
             </li>
             <li>
               <i class="bi bi-globe-americas text-info"></i> 
-              <span>Worldwide Express Delivery (USA, UK, Europe, Australia)</span>
+              <span id="footerWorldwideShipping">Worldwide Express Delivery (USA, UK, Europe, Australia)</span>
             </li>
           </ul>
         </div>
 
-        <!-- About & Newsletter Col -->
+        <!-- About Col -->
         <div class="footer-col">
           <h4>ABOUT SNOWTOP</h4>
-          <p class="mb-3 text-light" style="font-size: 0.96rem; line-height: 1.6; color: #f3f4f6 !important;">
+          <p class="mb-3 text-light" id="footerAboutText" style="font-size: 0.96rem; line-height: 1.6; color: #f3f4f6 !important;">
             Premier manufacturer & exporter of 100% bespoke sublimated sports uniforms, compression wear, rashguards, and tournament teamwear direct from our Sialkot factory floor.
           </p>
-          <div class="d-flex gap-2 flex-wrap mb-3">
+          <div class="d-flex gap-2 flex-wrap mb-3" id="footerBadgesWrap">
             <span class="badge bg-light text-dark fw-bold px-2 py-1">Factory Direct</span>
             <span class="badge bg-light text-dark fw-bold px-2 py-1">10-14 Days Turnaround</span>
             <span class="badge bg-light text-dark fw-bold px-2 py-1">Free 3D Proofs</span>
           </div>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); if (typeof CartStore !== 'undefined') CartStore.showToast('Thank you for subscribing to Snowtop Sports updates!'); this.reset();">
-            <input type="email" class="newsletter-input" placeholder="Enter email for wholesale deals" required>
-            <button type="submit" class="newsletter-btn">JOIN</button>
-          </form>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p class="mb-0">&copy; 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.</p>
+        <p class="mb-0" id="footerCopyrightText">&copy; 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.</p>
       </div>
     </div>
   </footer>
 
   <script src="../js/bootstrap.bundle.min.js"></script>
-  <script src="../js/cart.js"></script>
   <script src="../js/main.js"></script>
+  <script>
+    async function handleWebsiteRequestSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('webName').value.trim();
+      const email = document.getElementById('webEmail').value.trim();
+      const phone = document.getElementById('webPhone').value.trim();
+      const org = document.getElementById('webOrg').value.trim();
+      const sport = document.getElementById('webSport').value;
+      const roster = document.getElementById('webRoster').value.trim();
+      const details = document.getElementById('webDetails').value.trim();
+      const submitBtn = document.getElementById('webSubmitBtn');
+      const alertBox = document.getElementById('webSuccessAlert');
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Submitting...';
+
+      try {
+        const isUserDir = window.location.pathname.includes('/user/');
+        const apiBase = isUserDir ? '../api' : '/api';
+        await fetch(`${apiBase}/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'Website Request',
+            name: name,
+            email: email,
+            phone: phone,
+            sport: sport,
+            subject: `Website Portal Request for ${org} (${sport})`,
+            message: `Organization: ${org}\nEstimated Athletes: ${roster}\nSport: ${sport}\n\nProject Vision:\n${details}`,
+            project_details: details
+          })
+        });
+
+        alertBox.classList.remove('d-none');
+        document.getElementById('teamWebsiteForm').reset();
+      } catch (err) {
+        console.error('Submission error:', err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Submit Website Consultation Request';
+      }
+    }
+  </script>
 </body>
 </html>

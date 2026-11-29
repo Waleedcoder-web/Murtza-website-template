@@ -84,15 +84,56 @@ document.addEventListener('DOMContentLoaded', () => {
     closeModals();
   });
 
-  // Cart Drawer Toggle (Disabled on User Storefront)
-  const cartTriggerBtns = document.querySelectorAll('.trigger-cart-drawer');
-  const cartDrawer = document.getElementById('cartDrawerPanel');
+  // ==========================================
+  // Shopping Cart Drawer (Dynamic Auto-Mount & Toggle)
+  // ==========================================
+  let cartDrawer = document.getElementById('cartDrawerPanel');
+  if (!cartDrawer) {
+    cartDrawer = document.createElement('div');
+    cartDrawer.className = 'cart-drawer-panel';
+    cartDrawer.id = 'cartDrawerPanel';
+    cartDrawer.innerHTML = `
+      <div class="cart-header">
+        <h4>SHOPPING CART</h4>
+        <button class="close-cart-btn" id="closeCartDrawer" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="cart-items-body" id="cartItemsContainer" style="flex: 1; overflow-y: auto; padding: 20px;">
+        <!-- Filled dynamically by CartStore.renderDrawer() -->
+      </div>
+      <div class="cart-footer p-3 border-top bg-light">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-bold">Subtotal:</span>
+          <span class="fs-5 fw-bold text-dark" id="cartSubtotalAmount">$0.00</span>
+        </div>
+        <div class="d-grid gap-2">
+          <a href="placeorder.html" class="btn btn-dark rounded-pill py-2 fw-bold text-uppercase">Proceed to Team Order</a>
+          <a href="customizer.html" class="btn btn-outline-dark rounded-pill py-2 fw-bold text-uppercase">Customizer Studio</a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(cartDrawer);
+  }
+
+  // Inject Cart Icon Button into Nav Actions if missing
+  const navActions = document.querySelector('.nav-actions');
+  if (navActions && !navActions.querySelector('.trigger-cart-drawer')) {
+    const cartBtn = document.createElement('button');
+    cartBtn.className = 'action-icon-btn trigger-cart-drawer position-relative';
+    cartBtn.title = 'View Cart';
+    cartBtn.innerHTML = `
+      <i class="bi bi-bag"></i>
+      <span class="cart-count-badge badge bg-black text-white position-absolute top-0 start-100 translate-middle rounded-pill" style="display: none; font-size: 0.65rem;">0</span>
+    `;
+    const firstAction = navActions.querySelector('.trigger-search-modal') || navActions.firstChild;
+    navActions.insertBefore(cartBtn, firstAction);
+  }
+
   const closeCartBtn = document.getElementById('closeCartDrawer');
 
   function openCartDrawer() {
     if (!cartDrawer) return;
     closeDrawer();
-    cartDrawer?.classList.add('open');
+    cartDrawer.classList.add('open');
     drawerBackdrop?.classList.add('active');
     document.body.style.overflow = 'hidden';
     if (typeof CartStore !== 'undefined' && CartStore.renderDrawer) {
@@ -102,16 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeCartDrawer() {
     if (!cartDrawer) return;
-    cartDrawer?.classList.remove('open');
+    cartDrawer.classList.remove('open');
     drawerBackdrop?.classList.remove('active');
     document.body.style.overflow = '';
   }
 
-  cartTriggerBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.trigger-cart-drawer')) {
       e.preventDefault();
       openCartDrawer();
-    });
+    }
   });
 
   closeCartBtn?.addEventListener('click', closeCartDrawer);
@@ -987,4 +1028,91 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   setupMobileHeaderLogo();
+
+  // ==========================================
+  // Dynamic Site Footer & Contact Info Loader (From Database)
+  // ==========================================
+  async function loadDynamicSiteFooter() {
+    const isUserDir = window.location.pathname.includes('/user/');
+    const apiBase = isUserDir ? '../api' : '/api';
+    try {
+      const res = await fetch(`${apiBase}/settings`);
+      if (!res.ok) return;
+      const s = await res.json();
+      if (!s) return;
+
+      // 1. Working Hours Column
+      const weekdayEl = document.getElementById('footerHoursWeekday') || document.querySelector('.schedule-list li:nth-child(1) strong, .schedule-list li:nth-child(1) span:last-child');
+      if (weekdayEl && s.working_hours_weekday) weekdayEl.textContent = s.working_hours_weekday.replace(/^Monday\s*[\u2013-]\s*Saturday:?\s*/i, '');
+      const weekendEl = document.getElementById('footerHoursWeekend') || document.querySelector('.schedule-list li:nth-child(2) span:last-child, .schedule-list li:nth-child(2) strong');
+      if (weekendEl && s.working_hours_weekend) weekendEl.textContent = s.working_hours_weekend.replace(/^Sunday:?\s*/i, '');
+      const supportEl = document.getElementById('footerSupportHours') || document.querySelector('.schedule-list li:nth-child(3) span:last-child, .schedule-list li:nth-child(3) strong');
+      if (supportEl && s.support_hours) supportEl.textContent = s.support_hours.replace(/^WhatsApp Support:?\s*/i, '');
+      const dispatchEl = document.getElementById('footerDispatchInfo') || document.querySelector('.schedule-list li:nth-child(4) strong, .schedule-list li:nth-child(4) span:last-child');
+      if (dispatchEl && s.dispatch_info) dispatchEl.textContent = s.dispatch_info.replace(/^Order Dispatch:?\s*/i, '');
+
+      // 2. Contact Column
+      const phoneClean = (s.phone || '').replace(/[^\d+]/g, '');
+      const waClean = (s.whatsapp || '').replace(/[^\d]/g, '');
+
+      // Phone
+      const phoneLinks = document.querySelectorAll('.footer-contact-list a[href^="tel:"], #footerPhone');
+      phoneLinks.forEach(el => {
+        if (s.phone) {
+          el.textContent = s.phone;
+          el.href = `tel:${phoneClean}`;
+        }
+      });
+
+      // WhatsApp
+      const waLinks = document.querySelectorAll('.footer-contact-list a[href*="wa.me"], #footerWhatsApp, .wa-btn');
+      waLinks.forEach(el => {
+        if (s.whatsapp) {
+          el.href = `https://wa.me/${waClean}`;
+          if (el.id === 'footerWhatsApp' || el.closest('.footer-contact-list')) {
+            el.textContent = `${s.whatsapp} (WhatsApp)`;
+          }
+        }
+      });
+
+      // Email
+      const emailLinks = document.querySelectorAll('.footer-contact-list a[href^="mailto:"], #footerEmail, .social-links a[href^="mailto:"]');
+      emailLinks.forEach(el => {
+        if (s.email) {
+          el.href = `mailto:${s.email}`;
+          if (el.id === 'footerEmail' || el.closest('.footer-contact-list')) {
+            el.textContent = s.email;
+          }
+        }
+      });
+
+      // Address
+      const addressEl = document.getElementById('footerAddress') || document.querySelector('.footer-contact-list i.bi-geo-alt + span');
+      if (addressEl && s.address) addressEl.textContent = s.address;
+
+      // Worldwide Shipping
+      const shippingEl = document.getElementById('footerWorldwideShipping') || document.querySelector('.footer-contact-list i.bi-globe-americas + span');
+      if (shippingEl && s.worldwide_shipping) shippingEl.textContent = s.worldwide_shipping;
+
+      // 3. About & Badges
+      const aboutTextEl = document.getElementById('footerAboutText') || document.querySelector('.footer-col p.text-light');
+      if (aboutTextEl && s.about_text) aboutTextEl.textContent = s.about_text;
+
+      const badges = document.querySelectorAll('#footerBadgesWrap .badge, .footer-col .badge');
+      if (badges.length >= 3) {
+        if (s.factory_badge) badges[0].textContent = s.factory_badge;
+        if (s.turnaround_badge) badges[1].textContent = s.turnaround_badge;
+        if (s.proofs_badge) badges[2].textContent = s.proofs_badge;
+      }
+
+      // 4. Copyright
+      const copyEl = document.getElementById('footerCopyrightText') || document.querySelector('.footer-bottom p');
+      if (copyEl && s.copyright_text) copyEl.innerHTML = s.copyright_text;
+
+    } catch (e) {
+      console.warn('Could not load site settings for footer', e);
+    }
+  }
+
+  loadDynamicSiteFooter();
 });

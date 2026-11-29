@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Sportswear Catalogue - Snowtop Sports</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/responsive.css">
   <style>
     /* 4 Products Per Row Catalogue Grid */
     .products-grid {
@@ -154,7 +154,7 @@
       }
       100% {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
       }
     }
 
@@ -249,7 +249,7 @@
   <header class="main-header">
     <div class="header-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo-black.png" alt="Snowtop Sports Logo">
+        <img src="/images/logo-black.png" alt="Snowtop Sports Logo">
       </a>
 
       <nav class="nav-menu">
@@ -273,7 +273,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div class="mobile-nav-header">
-      <img src="assets/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
+      <img src="/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
       <button class="close-cart-btn" id="closeMobileDrawer">&times;</button>
     </div>
     <ul class="mobile-nav-links">
@@ -353,7 +353,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -437,9 +437,9 @@
     <button class="btn-back-to-top" id="backToTopBtn"><i class="bi bi-arrow-up"></i></button>
   </div>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
   <script>
     const PRODUCTS_PER_PAGE = 24;
     let allCatalogueProducts = [];
@@ -577,7 +577,7 @@
             <i class="bi bi-inbox fs-1 text-muted d-block mb-3"></i>
             <h5 class="fw-bold">No Products in Store Yet</h5>
             <p class="text-muted">No uniform designs have been added yet. Add products from the Admin Panel.</p>
-            <a href="admin/products.html" class="btn btn-dark btn-sm rounded-pill px-4">Upload Products in Admin</a>
+            <a href="/products.html" class="btn btn-dark btn-sm rounded-pill px-4">Upload Products in Admin</a>
           </div>
         `;
         return;
@@ -680,8 +680,7 @@
 
       let filtered = [...allCatalogueProducts];
       if (selectedSport !== 'all') {
-        const selLow = selectedSport.toLowerCase();
-        filtered = filtered.filter(p => (p.sport || '').toLowerCase().includes(selLow) || (p.category || '').toLowerCase().includes(selLow));
+        filtered = filtered.filter(p => (p.sport || '').toLowerCase().includes(selectedSport.toLowerCase()));
       }
 
       const urlParams = new URLSearchParams(window.location.search);

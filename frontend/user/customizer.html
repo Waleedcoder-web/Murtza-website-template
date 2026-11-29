@@ -189,13 +189,17 @@
           <div class="customizer-stage-preview p-4 text-center mb-3 d-flex flex-column align-items-center justify-content-center position-relative">
             <!-- Badges top bar -->
             <div class="d-flex justify-content-between align-items-center w-100 mb-3">
-              <span class="badge bg-black text-white px-3 py-2 text-uppercase" id="customizerProductCategory">Compression Wear</span>
-              <span class="badge bg-light text-dark border px-3 py-2 fw-bold text-uppercase" id="customizerProductSku">SKU: RG-001</span>
+              <span class="badge bg-black text-white px-3 py-2 text-uppercase" id="customizerProductCategory">Loading...</span>
+              <span class="badge bg-light text-dark border px-3 py-2 fw-bold text-uppercase" id="customizerProductSku">SKU: --</span>
             </div>
 
             <!-- Central Product Mockup Display -->
-            <div class="d-flex align-items-center justify-content-center w-100" style="min-height: 380px;">
-              <img id="customizerProductImg" src="../assets/images/products/rashguard-1.jpg" alt="Customizer Uniform Preview" style="max-height: 420px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 15px 35px rgba(0,0,0,0.15)); transition: all 0.3s ease;">
+            <div class="d-flex align-items-center justify-content-center w-100 position-relative" style="min-height: 380px;">
+              <img id="customizerProductImg" src="" alt="Customizer Uniform Preview" style="display: none; max-height: 420px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 15px 35px rgba(0,0,0,0.15)); transition: all 0.3s ease;">
+              <div id="customizerImgSpinner" class="text-center py-5">
+                <div class="spinner-border text-dark mb-2" role="status"></div>
+                <div class="small text-muted fw-semibold">Loading 3D Uniform Preview...</div>
+              </div>
             </div>
 
             <!-- Sublimation Guarantee Tag -->
@@ -212,7 +216,7 @@
               <h6 class="fw-black text-uppercase text-dark mb-0 d-flex align-items-center gap-2">
                 <i class="bi bi-collection-fill text-dark"></i> OUR PRODUCTS & BASE STYLES
               </h6>
-              <span class="badge bg-dark text-white rounded-pill px-3 py-1 small fw-bold" id="styleCountLabel">20 Pro Styles</span>
+              <span class="badge bg-dark text-white rounded-pill px-3 py-1 small fw-bold" id="styleCountLabel">Loading Styles...</span>
             </div>
             <p class="text-muted small mb-3" style="font-size: 0.82rem;">
               Explore our factory apparel lineup below. Select any style to preview and build your custom team kit:
@@ -231,7 +235,7 @@
             <span class="badge bg-danger text-white px-3 py-2 text-uppercase fw-bold">PRO STUDIO</span>
           </div>
 
-          <h1 class="display-6 fw-bold mb-2 text-uppercase" id="customizerProductName">STEALTH BLACKOUT CARBON RASHGUARD</h1>
+          <h1 class="display-6 fw-bold mb-2 text-uppercase" id="customizerProductName"><span class="spinner-border spinner-border-sm me-2"></span>Loading Design...</h1>
 
           <!-- Inspiring Custom Apparel Quote & Tagline -->
           <div class="p-3 mb-4 rounded-3 border-start border-4 border-dark bg-light shadow-sm">
@@ -648,7 +652,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
                 <span class="text-muted small text-uppercase fw-bold d-block">Order Reference Number</span>
-                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">PO-849201</span>
+                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">--</span>
               </div>
               <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
                 <i class="bi bi-clock-history me-1"></i> Factory Ticket Generated

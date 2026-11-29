@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth } = require('../middleware/auth');
 
-// SEED 20 RASHGUARD PRODUCTS (Cloud & Local)
-router.all('/seed', async (req, res) => {
+// SEED 20 RASHGUARD PRODUCTS (Requires Admin Auth)
+router.all('/seed', requireAuth, async (req, res) => {
   const seedItems = [
     { sku: 'RG-001', name: 'Stealth Blackout Carbon Rashguard', price: 120.00, sport: 'Compression Wear', category: 'Compression Wear', image: '/assets/images/products/rashguard-1.jpg', desc: 'Matte carbon fiber flank panels with dark grey flatlock ergonomic stitching.' },
     { sku: 'RG-002', name: 'Royal Cyan & Navy Compression Top', price: 120.00, sport: 'Compression Wear', category: 'Compression Wear', image: '/assets/images/products/rashguard-2.jpg', desc: 'Electric blue raglan sleeves with moisture-wicking contrast seam panels.' },
@@ -77,8 +78,8 @@ router.get('/:id', async (req, res) => {
   return res.status(404).json({ error: 'Product not found' });
 });
 
-// CREATE new product
-router.post('/', async (req, res) => {
+// CREATE new product (Requires Admin Auth)
+router.post('/', requireAuth, async (req, res) => {
   const { name, price, sport, category, image, type, sku, description } = req.body;
   if (!name) {
     return res.status(400).json({ error: 'Name is required' });
@@ -150,11 +151,12 @@ router.post('/', async (req, res) => {
     description: cleanDesc
   };
   db.fallbackStore.products.unshift(newProduct);
+  if (db.savePersistentStore) db.savePersistentStore();
   return res.status(201).json(newProduct);
 });
 
-// UPDATE product (including its category, sport, etc.)
-router.put('/:id', async (req, res) => {
+// UPDATE product (Requires Admin Auth)
+router.put('/:id', requireAuth, async (req, res) => {
   const id = parseInt(req.params.id, 10);
   const { name, price, sport, category, image, type, sku, description, is_active } = req.body;
 
@@ -235,24 +237,30 @@ router.put('/:id', async (req, res) => {
     if (cleanSku !== null) prod.sku = cleanSku;
     if (cleanDesc !== null) prod.description = cleanDesc;
     if (cleanActive !== null) prod.is_active = cleanActive;
+    if (db.savePersistentStore) db.savePersistentStore();
     return res.json(prod);
   }
 
   return res.status(404).json({ error: 'Product not found' });
 });
 
-// DELETE product
-router.delete('/:id', async (req, res) => {
+// DELETE product (Requires Admin Auth)
+router.delete('/:id', requireAuth, async (req, res) => {
   const id = parseInt(req.params.id, 10);
   try {
     const result = await db.query('DELETE FROM products WHERE id = $1', [id]);
     if (result) {
+      if (db.fallbackStore && db.fallbackStore.products) {
+        db.fallbackStore.products = db.fallbackStore.products.filter(p => p.id !== id);
+      }
+      if (db.savePersistentStore) db.savePersistentStore();
       return res.json({ success: true, message: 'Product deleted from database' });
     }
   } catch (err) {
     console.error('Error deleting product from PostgreSQL:', err);
   }
   db.fallbackStore.products = db.fallbackStore.products.filter(p => p.id !== id);
+  if (db.savePersistentStore) db.savePersistentStore();
   return res.json({ success: true, message: 'Product deleted from store' });
 });
 

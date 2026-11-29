@@ -498,20 +498,27 @@
         message: `Category: ${category}\nQuantity: ${quantity}\nCountry: ${country || 'Not specified'}\n\nClient Message:\n${message}`
       };
 
+      let isSuccess = false;
       try {
-        await fetch(`${getApiBase()}/contact`, {
+        const res = await fetch(`${getApiBase()}/contact`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.ok) isSuccess = true;
       } catch (err) {
-        console.warn('API submission error, proceeding with WhatsApp confirmation', err);
+        console.warn('API submission notice:', err);
       }
 
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<i class="bi bi-check2 me-1"></i> Inquiry Submitted!`;
-      if (successAlert) {
-        successAlert.classList.remove('d-none');
+      if (isSuccess) {
+        submitBtn.innerHTML = `<i class="bi bi-check2 me-1"></i> Inquiry Submitted!`;
+        if (successAlert) {
+          successAlert.classList.remove('d-none');
+        }
+      } else {
+        submitBtn.innerHTML = `<i class="bi bi-send-fill me-2"></i> Submit Inquiry Online`;
+        alert('We encountered an issue submitting your inquiry online. Redirecting to WhatsApp for instant response.');
       }
 
       // Automatically offer WhatsApp redirection with pre-filled details

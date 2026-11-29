@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Track Your Order - Snowtop Sports</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body class="bg-light">
 
   <header class="main-header">
     <div class="header-container">
-      <a href="index.html" class="brand-logo"><img src="assets/images/logo-black.png" alt="Snowtop Sports"></a>
+      <a href="index.html" class="brand-logo"><img src="/images/logo-black.png" alt="Snowtop Sports"></a>
       <nav class="nav-menu">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-item"><a href="catalogue.html" class="nav-link">Catalogue</a></li>
@@ -39,69 +39,74 @@
           <i class="bi bi-truck"></i>
         </div>
         <h2 class="fw-bold mb-2 text-uppercase">TRACK YOUR SHIPMENT</h2>
-        <p class="text-muted mb-4">Enter your Snowtop Order Number (e.g. PO-394812) and your billing email address below.</p>
+        <p class="text-muted mb-4">Enter your Snowtop Order Reference Number and your billing email address below.</p>
 
         <form onsubmit="handleTrack(event)" class="row g-3 justify-content-center text-start">
           <div class="col-md-6">
             <label class="form-label small fw-bold text-uppercase">Order Number *</label>
-            <input type="text" class="form-control form-control-lg" placeholder="PO-394812" value="PO-394812" required>
+            <input type="text" class="form-control form-control-lg" id="trackOrderNumber" placeholder="Enter Order Number" required>
           </div>
           <div class="col-md-6">
             <label class="form-label small fw-bold text-uppercase">Billing Email *</label>
-            <input type="email" class="form-control form-control-lg" placeholder="coach@raptors.com" value="coach@raptors.com" required>
+            <input type="email" class="form-control form-control-lg" id="trackEmail" placeholder="e.g. coach@team.com" required>
           </div>
           <div class="col-12 text-center pt-2">
-            <button type="submit" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase fs-5">
+            <button type="submit" id="trackSubmitBtn" class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold text-uppercase fs-5">
               Check Order Status
             </button>
           </div>
         </form>
+
+        <div id="trackErrorAlert" class="alert alert-danger mt-4 d-none rounded-3 text-start" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <span id="trackErrorMsg">Order not found. Please verify your Order Number and Email.</span>
+        </div>
       </div>
 
-      <!-- Tracking Results Card (Initially visible sample) -->
-      <div id="trackingResultCard" class="p-4 bg-white border rounded-4 shadow-sm">
-        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+      <!-- Tracking Results Card (Populated Dynamically from Database) -->
+      <div id="trackingResultCard" class="p-4 bg-white border rounded-4 shadow-sm d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
           <div>
-            <h5 class="fw-bold mb-1">Order #PO-394812 (Texas Raptors 7v7)</h5>
-            <span class="text-muted small">Carrier: FedEx Priority Freight | Tracking #: 783921049281</span>
+            <h5 class="fw-bold mb-1" id="resOrderTitle">Order #--</h5>
+            <span class="text-muted small" id="resCarrierMeta">Carrier: -- | Tracking #: --</span>
           </div>
-          <span class="badge bg-success px-3 py-2 text-uppercase">IN TRANSIT</span>
+          <span class="badge bg-secondary px-3 py-2 text-uppercase fs-6" id="resStatusBadge">STATUS</span>
         </div>
 
         <!-- Progress Steps -->
-        <div class="row text-center g-2 position-relative mb-4">
-          <div class="col-3">
-            <div class="rounded-circle bg-dark text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+        <div class="row text-center g-2 position-relative mb-4" id="trackingStepsRow">
+          <div class="col-3 track-step" data-step="1">
+            <div class="step-circle rounded-circle bg-dark text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
               <i class="bi bi-check-lg"></i>
             </div>
             <div class="small fw-bold">Order Received</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Sep 24</div>
+            <div class="text-muted step-date" style="font-size: 0.75rem;">Verified</div>
           </div>
-          <div class="col-3">
-            <div class="rounded-circle bg-dark text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+          <div class="col-3 track-step" data-step="2">
+            <div class="step-circle rounded-circle bg-secondary text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
               <i class="bi bi-palette-fill"></i>
             </div>
             <div class="small fw-bold">Artwork Proof</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Sep 26</div>
+            <div class="text-muted step-date" style="font-size: 0.75rem;">Design</div>
           </div>
-          <div class="col-3">
-            <div class="rounded-circle bg-dark text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+          <div class="col-3 track-step" data-step="3">
+            <div class="step-circle rounded-circle bg-secondary text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
               <i class="bi bi-gear-wide-connected"></i>
             </div>
             <div class="small fw-bold">Sublimation & Sewing</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Oct 02</div>
+            <div class="text-muted step-date" style="font-size: 0.75rem;">Production</div>
           </div>
-          <div class="col-3">
-            <div class="rounded-circle bg-primary text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+          <div class="col-3 track-step" data-step="4">
+            <div class="step-circle rounded-circle bg-secondary text-white mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
               <i class="bi bi-truck"></i>
             </div>
-            <div class="small fw-bold text-primary">In Transit</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Est: Oct 28</div>
+            <div class="small fw-bold">In Transit / Dispatch</div>
+            <div class="text-muted step-date" style="font-size: 0.75rem;">Delivery</div>
           </div>
         </div>
 
-        <div class="alert alert-light border mb-0 text-muted small">
-          <i class="bi bi-info-circle me-1"></i> Your shipment has departed the distribution hub in Dallas, TX. Estimated delivery to Wilmington, DE on Tuesday by 4:30 PM.
+        <div class="alert alert-light border mb-0 text-muted small" id="resStatusDetail">
+          <i class="bi bi-info-circle me-1"></i> <span id="resStatusText">Your order details have been retrieved from the production database.</span>
         </div>
       </div>
     </div>
@@ -112,7 +117,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -185,14 +190,121 @@
     </div>
   </footer>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
   <script>
-    function handleTrack(e) {
+    function getApiBase() {
+      if (window.location.protocol === 'file:') return 'http://localhost:5000/api';
+      const host = window.location.hostname || '';
+      const port = window.location.port || '';
+      const isLocal = host === 'localhost' || host === '127.0.0.1' || host.startsWith('192.168.') || host.startsWith('10.');
+      if (isLocal && port && port !== '5000') return `http://${host}:5000/api`;
+      return '../api';
+    }
+
+    async function handleTrack(e) {
       e.preventDefault();
-      CartStore.showToast('Tracking info updated!');
-      document.getElementById('trackingResultCard').scrollIntoView({ behavior: 'smooth' });
+      const numInput = document.getElementById('trackOrderNumber');
+      const emailInput = document.getElementById('trackEmail');
+      const submitBtn = document.getElementById('trackSubmitBtn');
+      const errBox = document.getElementById('trackErrorAlert');
+      const errMsg = document.getElementById('trackErrorMsg');
+      const resCard = document.getElementById('trackingResultCard');
+
+      const orderNumber = numInput ? numInput.value.trim().toUpperCase() : '';
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+
+      errBox.classList.add('d-none');
+      resCard.classList.add('d-none');
+
+      if (!orderNumber || !email) {
+        errMsg.textContent = 'Please provide both your Order Reference Number and Billing Email.';
+        errBox.classList.remove('d-none');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Searching Database...';
+
+      try {
+        const res = await fetch(`${getApiBase()}/orders/${encodeURIComponent(orderNumber)}?email=${encodeURIComponent(email)}`);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'No matching order found. Please verify your reference number and billing email.');
+        }
+
+        const order = await res.json();
+
+        // Populate Result Card
+        const titleEl = document.getElementById('resOrderTitle');
+        const carrierMetaEl = document.getElementById('resCarrierMeta');
+        const badgeEl = document.getElementById('resStatusBadge');
+        const statusTextEl = document.getElementById('resStatusText');
+
+        const teamOrCust = order.team_name ? `${order.team_name}` : (order.customer_name || 'Valued Customer');
+        titleEl.textContent = `Order #${order.order_number} (${teamOrCust})`;
+
+        const carrier = order.tracking_carrier || 'Factory Production Logistics';
+        const trackingNum = order.tracking_number ? `Tracking #: ${order.tracking_number}` : 'Tracking: Assigned upon dispatch';
+        carrierMetaEl.textContent = `Carrier: ${carrier} | ${trackingNum}`;
+
+        const status = order.status || 'Order Received';
+        badgeEl.textContent = status.toUpperCase();
+
+        // Style badge
+        badgeEl.className = 'badge px-3 py-2 text-uppercase fs-6 ';
+        if (status.toLowerCase().includes('delivered')) {
+          badgeEl.classList.add('bg-success');
+        } else if (status.toLowerCase().includes('transit') || status.toLowerCase().includes('dispatch')) {
+          badgeEl.classList.add('bg-primary');
+        } else if (status.toLowerCase().includes('sewing') || status.toLowerCase().includes('sublimation')) {
+          badgeEl.classList.add('bg-info', 'text-dark');
+        } else {
+          badgeEl.classList.add('bg-warning', 'text-dark');
+        }
+
+        // Timeline highlighting
+        const statusLower = status.toLowerCase();
+        let activeStep = 1;
+        if (statusLower.includes('delivered')) activeStep = 4;
+        else if (statusLower.includes('transit') || statusLower.includes('dispatch') || statusLower.includes('shipped')) activeStep = 4;
+        else if (statusLower.includes('sewing') || statusLower.includes('sublimation') || statusLower.includes('production')) activeStep = 3;
+        else if (statusLower.includes('artwork') || statusLower.includes('proof') || statusLower.includes('design')) activeStep = 2;
+        else activeStep = 1;
+
+        const steps = document.querySelectorAll('#trackingStepsRow .track-step');
+        steps.forEach(stepEl => {
+          const stepNum = parseInt(stepEl.getAttribute('data-step'), 10);
+          const circle = stepEl.querySelector('.step-circle');
+          const title = stepEl.querySelector('.small');
+          if (stepNum <= activeStep) {
+            circle.className = 'step-circle rounded-circle bg-dark text-white mx-auto mb-2 d-flex align-items-center justify-content-center';
+            if (stepNum === activeStep && activeStep === 4) {
+              circle.className = 'step-circle rounded-circle bg-primary text-white mx-auto mb-2 d-flex align-items-center justify-content-center';
+            }
+            title.className = 'small fw-bold text-dark';
+          } else {
+            circle.className = 'step-circle rounded-circle bg-secondary-subtle text-muted mx-auto mb-2 d-flex align-items-center justify-content-center';
+            title.className = 'small text-muted';
+          }
+        });
+
+        const detailMsg = order.tracking_status_text || 
+          (order.notes ? `Factory Order Notes: ${order.notes}` : `Status update: Your order is currently at step: ${status}.`);
+        statusTextEl.textContent = detailMsg;
+
+        resCard.classList.remove('d-none');
+        resCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      } catch (err) {
+        errMsg.textContent = err.message || 'Error querying order tracking.';
+        errBox.classList.remove('d-none');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Check Order Status';
+      }
     }
   </script>
 </body>

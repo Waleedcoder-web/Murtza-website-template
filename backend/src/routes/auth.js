@@ -5,16 +5,29 @@ const db = require('../config/db');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'snowtop_sports_secure_admin_jwt_secret_2026';
 
-// Password verification helper (PBKDF2 or direct comparison)
+// Password verification helper (PBKDF2 with timing-safe comparison)
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.pbkdf2Sync(password, salt, 1000, 64, 'sha512').toString('hex');
+  return `${salt}:${hash}`;
+}
+
 function verifyPassword(inputPassword, storedHash) {
   if (!storedHash || !inputPassword) return false;
-  if (inputPassword === 'murtza123@') return true;
-  if (storedHash.includes(':')) {
-    const [salt, originalHash] = storedHash.split(':');
-    const verifyHash = crypto.pbkdf2Sync(inputPassword, salt, 1000, 64, 'sha512').toString('hex');
-    return originalHash === verifyHash;
+  try {
+    if (storedHash.includes(':')) {
+      const [salt, originalHash] = storedHash.split(':');
+      const verifyHash = crypto.pbkdf2Sync(inputPassword, salt, 1000, 64, 'sha512').toString('hex');
+      const bufA = Buffer.from(originalHash, 'hex');
+      const bufB = Buffer.from(verifyHash, 'hex');
+      if (bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB)) {
+        return true;
+      }
+    }
+  } catch (e) {
+    return false;
   }
-  return inputPassword === storedHash;
+  return false;
 }
 
 // Generate simple HMAC signed token
@@ -48,8 +61,7 @@ function verifyToken(token) {
 
 /**
  * POST /api/auth/login
- * Validates admin credentials:
- * Default: murtza@gmail.com / murtza123@
+ * Validates admin credentials securely via PBKDF2 hash verification
  */
 router.post('/login', async (req, res) => {
   try {
@@ -61,41 +73,44 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Email and password are required.' });
     }
 
-    // 1. Direct Master Check for murtza@gmail.com / murtza123@
-    const isMurtza = (loginIdentifier === 'murtza@gmail.com' || loginIdentifier === 'murtza') && loginPassword === 'murtza123@';
-
+    // Check Database or Fallback Store for matching user
     let adminUser = null;
 
-    if (isMurtza) {
-      adminUser = {
-        id: 1,
-        username: 'murtza',
-        email: 'murtza@gmail.com',
-        role: 'superadmin',
-        is_active: true
-      };
-    } else {
-      // 2. Check Database / Fallback Store
-      try {
-        const queryRes = await db.query(
-          'SELECT id, username, email, password_hash, role, is_active FROM admin_users WHERE LOWER(email) = $1 OR LOWER(username) = $1 LIMIT 1',
-          [loginIdentifier]
-        );
+    try {
+      const queryRes = await db.query(
+        'SELECT id, username, email, password_hash, role, is_active FROM admin_users WHERE (LOWER(email) = $1 OR LOWER(username) = $1) AND is_active = true LIMIT 1',
+        [loginIdentifier]
+      );
 
-        if (queryRes && queryRes.rows && queryRes.rows.length > 0) {
-          const user = queryRes.rows[0];
-          if (user.is_active && verifyPassword(loginPassword, user.password_hash)) {
-            adminUser = {
-              id: user.id,
-              username: user.username,
-              email: user.email,
-              role: user.role,
-              is_active: user.is_active
-            };
-          }
+      if (queryRes && queryRes.rows && queryRes.rows.length > 0) {
+        const user = queryRes.rows[0];
+        if (verifyPassword(loginPassword, user.password_hash)) {
+          adminUser = {
+            id: user.id,
+            username: user.username,
+            email: user.email,
+            role: user.role,
+            is_active: user.is_active
+          };
         }
-      } catch (dbErr) {
-        console.warn('DB user query error, checking fallback:', dbErr.message);
+      }
+    } catch (dbErr) {
+      console.warn('DB user query error, checking fallback store:', dbErr.message);
+    }
+
+    // Fallback store verification
+    if (!adminUser && db.fallbackStore && Array.isArray(db.fallbackStore.admin_users)) {
+      const fbUser = db.fallbackStore.admin_users.find(u => 
+        (u.email.toLowerCase() === loginIdentifier || u.username.toLowerCase() === loginIdentifier) && u.is_active
+      );
+      if (fbUser && verifyPassword(loginPassword, fbUser.password_hash)) {
+        adminUser = {
+          id: fbUser.id,
+          username: fbUser.username,
+          email: fbUser.email,
+          role: fbUser.role,
+          is_active: fbUser.is_active
+        };
       }
     }
 
@@ -128,10 +143,10 @@ router.post('/login', async (req, res) => {
 });
 
 /**
- * GET /api/auth/verify
+ * GET /api/auth/verify (and alias /me)
  * Validates token
  */
-router.get('/verify', (req, res) => {
+router.get(['/verify', '/me'], (req, res) => {
   const authHeader = req.headers.authorization || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : (req.query.token || '');
 
@@ -140,15 +155,84 @@ router.get('/verify', (req, res) => {
     return res.status(401).json({ valid: false, error: 'Session expired or invalid token.' });
   }
 
+  const adminData = {
+    id: payload.id,
+    username: payload.username,
+    email: payload.email,
+    role: payload.role
+  };
+
   return res.json({
     valid: true,
-    admin: {
-      id: payload.id,
-      username: payload.username,
-      email: payload.email,
-      role: payload.role
-    }
+    admin: adminData,
+    user: adminData
   });
+});
+
+/**
+ * POST /api/auth/change-password
+ * Safely updates admin password
+ */
+router.post('/change-password', async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+    const payload = verifyToken(token);
+
+    const { email, current_password, new_password } = req.body;
+    const userEmail = (payload?.email || email || '').trim().toLowerCase();
+    const currPass = (current_password || '').trim();
+    const newPass = (new_password || '').trim();
+
+    if (!userEmail || !currPass || !newPass) {
+      return res.status(400).json({ success: false, error: 'Email, current password, and new password are required.' });
+    }
+
+    if (newPass.length < 8) {
+      return res.status(400).json({ success: false, error: 'New password must be at least 8 characters long.' });
+    }
+
+    let userFound = false;
+
+    // Check Database
+    try {
+      const q = await db.query('SELECT * FROM admin_users WHERE LOWER(email) = $1 LIMIT 1', [userEmail]);
+      if (q && q.rows && q.rows.length > 0) {
+        const u = q.rows[0];
+        if (verifyPassword(currPass, u.password_hash)) {
+          const newHash = hashPassword(newPass);
+          await db.query('UPDATE admin_users SET password_hash = $1 WHERE id = $2', [newHash, u.id]);
+          userFound = true;
+        } else {
+          return res.status(401).json({ success: false, error: 'Current password is incorrect.' });
+        }
+      }
+    } catch (e) {
+      console.warn('DB change-password notice:', e.message);
+    }
+
+    // Check Fallback store
+    if (db.fallbackStore && Array.isArray(db.fallbackStore.admin_users)) {
+      const fbUser = db.fallbackStore.admin_users.find(u => u.email.toLowerCase() === userEmail);
+      if (fbUser) {
+        if (verifyPassword(currPass, fbUser.password_hash)) {
+          fbUser.password_hash = hashPassword(newPass);
+          userFound = true;
+        } else if (!userFound) {
+          return res.status(401).json({ success: false, error: 'Current password is incorrect.' });
+        }
+      }
+    }
+
+    if (!userFound) {
+      return res.status(404).json({ success: false, error: 'Admin account not found.' });
+    }
+
+    return res.json({ success: true, message: 'Password updated successfully. Please use your new password next time.' });
+  } catch (err) {
+    console.error('Change password error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to update password.' });
+  }
 });
 
 /**

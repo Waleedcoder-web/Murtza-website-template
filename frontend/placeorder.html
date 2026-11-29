@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Place Team Order - Snowtop Sports</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/responsive.css">
   <style>
     .upload-dropzone {
       border: 2px dashed #bbb;
@@ -32,7 +32,7 @@
 
   <header class="main-header">
     <div class="header-container">
-      <a href="index.html" class="brand-logo"><img src="assets/images/logo-black.png" alt="Snowtop Sports"></a>
+      <a href="index.html" class="brand-logo"><img src="/images/logo-black.png" alt="Snowtop Sports"></a>
       <nav class="nav-menu">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-item"><a href="catalogue.html" class="nav-link">Catalogue</a></li>
@@ -218,7 +218,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -316,7 +316,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
                 <span class="text-muted small text-uppercase fw-bold d-block">Official Production Order #</span>
-                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">PO-849201</span>
+                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">--</span>
               </div>
               <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
                 <i class="bi bi-clock-history me-1"></i> Factory Job Ticket Active
@@ -402,9 +402,9 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
   <script>
     const ADMIN_WHATSAPP = '923040999605';
 
@@ -587,6 +587,60 @@
 
       let orderNumber = 'PO-' + Math.floor(100000 + Math.random() * 900000);
 
+      // Async file uploads for mockups and roster
+      let uploadedMockupUrls = [];
+      const mockupInput = document.getElementById('mockupFileInput');
+      if (mockupInput && mockupInput.files && mockupInput.files.length > 0) {
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Uploading Mockup Files...`;
+        for (const file of Array.from(mockupInput.files)) {
+          try {
+            const base64 = await new Promise((res, rej) => {
+              const reader = new FileReader();
+              reader.onload = () => res(reader.result);
+              reader.onerror = rej;
+              reader.readAsDataURL(file);
+            });
+            const upRes = await fetch(`${getApiBase()}/upload`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: base64, filename: file.name })
+            });
+            if (upRes.ok) {
+              const upData = await upRes.json();
+              if (upData.url) uploadedMockupUrls.push(upData.url);
+            }
+          } catch(e) {
+            console.warn('Mockup upload notice:', e);
+          }
+        }
+      }
+
+      let uploadedRosterUrl = '';
+      const rosterInput = document.getElementById('rosterFileInput');
+      if (rosterInput && rosterInput.files && rosterInput.files.length > 0) {
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Uploading Team Roster Document...`;
+        try {
+          const file = rosterInput.files[0];
+          const base64 = await new Promise((res, rej) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result);
+            reader.onerror = rej;
+            reader.readAsDataURL(file);
+          });
+          const upRes = await fetch(`${getApiBase()}/upload`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: base64, filename: file.name })
+          });
+          if (upRes.ok) {
+            const upData = await upRes.json();
+            if (upData.url) uploadedRosterUrl = upData.url;
+          }
+        } catch(e) {
+          console.warn('Roster upload notice:', e);
+        }
+      }
+
       try {
         const orderPayload = {
           customer_name: fullName,
@@ -597,7 +651,7 @@
           delivery_date: deliveryDate,
           items_count: quantity,
           total: 0,
-          notes: `Org/School: ${org}\nCountry: ${countryName}\nDelivery Address:\n${address}\nTeam Colors: ${colors}\nRequired Date: ${deliveryDate}\nSales Rep: ${salesRep}\nAttached Mockups: ${mockupFilesCount}\nRoster File: ${rosterFileName || 'None'}\n\nSpecifications:\n${notes}`
+          notes: `Org/School: ${org}\nCountry: ${countryName}\nDelivery Address:\n${address}\nTeam Colors: ${colors}\nRequired Date: ${deliveryDate}\nSales Rep: ${salesRep}\nAttached Mockups: ${mockupFilesCount}${uploadedMockupUrls.length > 0 ? ` [URLs: ${uploadedMockupUrls.join(', ')}]` : ''}\nRoster File: ${rosterFileName || 'None'}${uploadedRosterUrl ? ` [URL: ${uploadedRosterUrl}]` : ''}\n\nSpecifications:\n${notes}`
         };
 
         const res = await fetch(`${getApiBase()}/orders`, {

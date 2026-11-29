@@ -4,72 +4,181 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Details & Order Confirmation - Snowtop Sports</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/responsive.css">
   <style>
+    /* Page & Section Entrance Animations */
+    .product-details-section {
+      opacity: 0;
+      animation: pageEntranceFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageEntranceFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: animFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes animFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+    .delay-5 { animation-delay: 0.40s; }
+
+    /* Product Hero Preview Box */
+    .product-hero-preview {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f4f8 60%, #e2e8f0 100%);
+      border-radius: 22px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-hero-preview:hover {
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    /* Ambient Spotlight behind image */
+    .product-hero-preview::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Main Product Image Reveal & Hover */
+    #mainProductImg {
+      max-height: 480px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.14));
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+
+    .img-reveal-anim {
+      animation: imageRevealZoom 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes imageRevealZoom {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(18px);
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.05)) blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.14)) blur(0);
+      }
+    }
+
+    /* Size Selector Buttons */
     .size-badge-btn {
-      min-width: 44px;
-      height: 44px;
+      min-width: 46px;
+      height: 46px;
       padding: 0 12px;
       border: 1.5px solid #000;
       background: #fff;
       font-weight: 700;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
-      font-size: 0.85rem;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 0.88rem;
     }
-    .size-badge-btn.active, .size-badge-btn:hover {
+    .size-badge-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+    .size-badge-btn.active {
       background: #000;
       color: #fff;
+      border-color: #000;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
     }
+
+    /* Gender Pill Buttons */
+    .gender-pill-btn {
+      border: 1.5px solid #000;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 24px;
+      background: #fff;
+      color: #000;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .gender-pill-btn:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+    .gender-pill-btn.active {
+      background: #000;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    /* WhatsApp & Order Box */
+    .inquiry-box-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .inquiry-box-card:hover {
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.09);
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
     .btn-whatsapp-order {
       background-color: #25D366 !important;
       border-color: #25D366 !important;
       color: #ffffff !important;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 24px;
     }
     .btn-whatsapp-order:hover {
       background-color: #1ebe57 !important;
       border-color: #1ebe57 !important;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.4);
     }
-    .product-hero-preview {
-      background: radial-gradient(circle at center, #ffffff 0%, #f4f5f7 100%);
-      border-radius: 20px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-    }
-    .inquiry-box-card {
-      background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
-    }
-    .gender-pill-btn {
-      border: 1.5px solid #000;
-      padding: 6px 18px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border-radius: 20px;
-      background: #fff;
-      color: #000;
-      transition: all 0.2s ease;
-    }
-    .gender-pill-btn.active {
-      background: #000;
-      color: #fff;
-    }
+
     .measure-step-badge {
       display: inline-flex;
       align-items: center;
@@ -83,6 +192,17 @@
       font-weight: bold;
       margin-right: 6px;
     }
+
+    /* Thumbnails */
+    .thumb-item {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .thumb-item:hover, .thumb-item.active {
+      transform: translateY(-3px) scale(1.05);
+      border-color: #000 !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12) !important;
+    }
   </style>
 </head>
 <body>
@@ -91,7 +211,7 @@
   <header class="main-header">
     <div class="header-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo-black.png" alt="Snowtop Sports">
+        <img src="/images/logo-black.png" alt="Snowtop Sports">
       </a>
       <nav class="nav-menu">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
@@ -113,7 +233,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div class="mobile-nav-header">
-      <img src="assets/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
+      <img src="/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
       <button class="close-cart-btn" id="closeMobileDrawer">&times;</button>
     </div>
     <ul class="mobile-nav-links">
@@ -139,14 +259,14 @@
   </div>
 
   <!-- Product Details & Order Confirmation Section -->
-  <section class="py-5">
+  <section class="py-5 product-details-section">
     <div class="full-container">
       <div class="row g-5">
         
         <!-- Gallery Col -->
-        <div class="col-lg-6">
-          <div class="p-4 product-hero-preview text-center mb-3 d-flex align-items-center justify-content-center position-relative" style="min-height: 420px;">
-            <img id="mainProductImg" src="" alt="Product Design" style="max-height: 480px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; display: none;">
+        <div class="col-lg-6 anim-fade-up">
+          <div class="p-4 product-hero-preview text-center mb-3 d-flex align-items-center justify-content-center position-relative" style="min-height: 440px;">
+            <img id="mainProductImg" src="" alt="Product Design" class="img-reveal-anim" style="display: none;">
             <div id="noProductImgPlaceholder" class="text-muted p-5">
               <div class="spinner-border text-dark mb-3" role="status"></div>
               <h5 class="fw-bold">Loading Sports Design...</h5>
@@ -156,13 +276,13 @@
         </div>
 
         <!-- Details & Order Col -->
-        <div class="col-lg-6">
+        <div class="col-lg-6 anim-fade-up delay-1">
           <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-            <span class="badge bg-black text-white px-3 py-2 text-uppercase" id="detailSport">PRO SPORTSWEAR</span>
-            <span class="badge bg-light text-dark border px-3 py-2 text-uppercase" id="detailSku">SKU: PRO-001</span>
+            <span class="badge bg-black text-white px-3 py-2 text-uppercase shadow-sm" id="detailSport">Loading...</span>
+            <span class="badge bg-light text-dark border px-3 py-2 text-uppercase" id="detailSku">SKU: --</span>
           </div>
           
-          <h1 class="display-6 fw-bold mb-2 text-uppercase" id="detailTitle">CUSTOM SPORTS UNIFORM</h1>
+          <h1 class="display-6 fw-bold mb-2 text-uppercase tracking-tight" id="detailTitle"><span class="spinner-border spinner-border-sm me-2"></span>Loading Product...</h1>
           
           <div class="d-flex align-items-center gap-2 mb-3">
             <div class="text-warning">
@@ -176,7 +296,7 @@
           </div>
 
           <p class="text-muted mb-4" id="detailDescription" style="line-height: 1.6;">
-            Engineered with ultra-breathable moisture-management poly-spandex mesh. Features 4-way stretch capability, heat-pressed flatlock seams, and fade-resistant full dye sublimation printing.
+            Loading authentic product specifications from database...
           </p>
 
           <!-- 1. Gender Selection (Men / Unisex vs Women) -->
@@ -437,7 +557,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -532,7 +652,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
                 <span class="text-muted small text-uppercase fw-bold d-block">Order Reference Number</span>
-                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">PO-849201</span>
+                <span class="fs-4 fw-black text-dark tracking-wider" id="modalOrderNumber">--</span>
               </div>
               <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
                 <i class="bi bi-clock-history me-1"></i> Factory Ticket Generated
@@ -620,9 +740,9 @@
     </div>
   </div>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
   <script>
     let currentProduct = null;
     const MEN_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
@@ -1039,6 +1159,28 @@ Please confirm production schedule and factory wholesale invoice!`;
       return clean;
     }
 
+    function showProductNotFound() {
+      const row = document.querySelector('.product-details-section .row');
+      if (row) {
+        row.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <div class="p-5 bg-light rounded-4 border mx-auto" style="max-width: 600px;">
+              <i class="bi bi-box-seam display-1 text-muted mb-3 d-block"></i>
+              <h2 class="fw-bold mb-2">Product Not Found</h2>
+              <p class="text-muted mb-4">The gear or uniform item you are looking for does not exist or has been removed from our catalog.</p>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="catalogue.html" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">Browse Catalogue</a>
+                <a href="customizer.html" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold">Customizer</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (document.getElementById('breadcrumbProductName')) {
+        document.getElementById('breadcrumbProductName').textContent = 'Not Found';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       // Initialize Country selector & validation listeners
       initCountrySelector();
@@ -1053,7 +1195,7 @@ Please confirm production schedule and factory wholesale invoice!`;
         const res = await fetch(`${getApiBase()}/products/${id}`);
         if (res.ok) {
           const product = await res.json();
-          if (product) {
+          if (product && product.id) {
             currentProduct = product;
             
             document.title = `${product.name} - Snowtop Sports Details`;
@@ -1079,23 +1221,48 @@ Please confirm production schedule and factory wholesale invoice!`;
             if (img && mainImgEl) {
               mainImgEl.src = img;
               mainImgEl.style.display = 'block';
+              mainImgEl.classList.remove('img-reveal-anim');
+              void mainImgEl.offsetWidth; // reflow to trigger reveal animation
+              mainImgEl.classList.add('img-reveal-anim');
               if (placeholderEl) placeholderEl.style.display = 'none';
 
               const thumbRow = document.getElementById('productThumbnailsRow');
               if (thumbRow) {
                 thumbRow.innerHTML = `
-                  <div class="p-2 border rounded-3 bg-white cursor-pointer active border-dark shadow-sm">
+                  <div class="p-2 border rounded-3 bg-white cursor-pointer active border-dark shadow-sm thumb-item">
                     <img src="${img}" style="width: 70px; height: 70px; object-fit: contain;">
                   </div>
                 `;
               }
+
+              // Interactive 3D perspective mouse tilt on hero preview
+              const heroPreview = document.querySelector('.product-hero-preview');
+              if (heroPreview && !heroPreview._tiltBound) {
+                heroPreview._tiltBound = true;
+                heroPreview.addEventListener('mousemove', (e) => {
+                  const rect = heroPreview.getBoundingClientRect();
+                  const x = (e.clientX - rect.left) / rect.width - 0.5;
+                  const y = (e.clientY - rect.top) / rect.height - 0.5;
+                  mainImgEl.style.transform = `perspective(1000px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
+                  mainImgEl.style.transition = 'transform 0.08s ease-out';
+                });
+                heroPreview.addEventListener('mouseleave', () => {
+                  mainImgEl.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+                  mainImgEl.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+                });
+              }
             }
             
             updateOrderUrls();
+          } else {
+            showProductNotFound();
           }
+        } else {
+          showProductNotFound();
         }
       } catch (e) {
         console.warn('Could not fetch product from API', e);
+        showProductNotFound();
       }
     });
   </script>

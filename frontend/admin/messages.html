@@ -62,6 +62,18 @@
               <span>Inquiries</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="orders.html">
+              <i class="bi bi-box-seam-fill"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="admin-nav-link" href="settings.html">
+              <i class="bi bi-gear-fill"></i>
+              <span>Settings</span>
+            </a>
+          </li>
         </ul>
 
         <!-- Right Side User Avatar Profile & Storefront Link -->
@@ -77,13 +89,13 @@
               <div class="admin-avatar-icon">
                 <i class="bi bi-person-fill"></i>
               </div>
-              <span class="admin-username-pill d-none d-sm-inline admin-user-display">murtza</span>
+              <span class="admin-username-pill d-none d-sm-inline admin-user-display">Admin</span>
               <i class="bi bi-chevron-down small opacity-75"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end admin-dropdown-dark shadow-lg border-0 mt-2" aria-labelledby="adminUserMenu">
               <li class="px-3 py-2 border-bottom border-secondary-subtle">
-                <div class="fw-bold text-white small admin-user-display">murtza@gmail.com</div>
-                <div class="badge bg-success-subtle text-success mt-1" style="font-size: 0.68rem;">Super Administrator</div>
+                <div class="fw-bold text-white small admin-user-display">Administrator</div>
+                <div class="badge bg-success-subtle text-success mt-1 admin-role-display" style="font-size: 0.68rem;">Administrator</div>
               </li>
               <li>
                 <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="../user/index.html" target="_blank">
@@ -250,6 +262,7 @@
       let html = '';
       filtered.forEach(i => {
         const isNew = i.status === 'new';
+        const formattedDate = i.created_at ? new Date(i.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (i.date || 'Recent');
         html += `
           <tr>
             <td>
@@ -260,13 +273,13 @@
               <span class="text-muted small">${i.email}</span>
             </td>
             <td>
-              <span class="badge bg-light text-dark border px-2 py-1">${i.sport}</span>
+              <span class="badge bg-light text-dark border px-2 py-1">${i.sport || 'General'}</span>
             </td>
             <td>
               <div class="fw-semibold text-dark text-truncate" style="max-width: 280px;">${i.subject}</div>
             </td>
             <td class="text-muted small">
-              ${i.date}
+              ${formattedDate}
             </td>
             <td>
               <span class="status-pill ${isNew ? 'new' : 'replied'}">
@@ -313,23 +326,46 @@
       modal.show();
     }
 
-    function handleSendReply(e) {
+    async function handleSendReply(e) {
       e.preventDefault();
       const id = parseInt(document.getElementById('replyInquiryId').value, 10);
-      const inquiry = inquiriesList.find(i => i.id === id);
-      if (inquiry) {
-        inquiry.status = 'replied';
-        renderInquiries();
-        AdminApp.showAdminToast(`Proposal email sent to ${inquiry.name}!`, 'bi-check-circle-fill text-success');
+      const replyNotes = document.getElementById('replyMessage').value.trim();
+
+      try {
+        const res = await fetch(`${AdminApp.API_BASE}/contact/${id}/reply`, {
+          method: 'PATCH',
+          headers: AdminApp.getAuthHeaders(),
+          body: JSON.stringify({ reply_notes: replyNotes })
+        });
+        if (res.ok) {
+          const updated = await res.json();
+          const idx = inquiriesList.findIndex(i => i.id === id);
+          if (idx !== -1) inquiriesList[idx] = updated;
+          renderInquiries();
+          AdminApp.showAdminToast(`Proposal response saved and dispatched!`, 'bi-check-circle-fill text-success');
+        }
+      } catch (err) {
+        console.error('Error replying to inquiry:', err);
       }
       bootstrap.Modal.getInstance(document.getElementById('replyModal')).hide();
     }
 
-    function deleteInquiryRecord(id) {
-      if (confirm('Archive this customer inquiry?')) {
-        inquiriesList = inquiriesList.filter(i => i.id !== id);
-        renderInquiries();
-        AdminApp.showAdminToast('Inquiry archived.', 'bi-trash-fill text-danger');
+    async function deleteInquiryRecord(id) {
+      if (!confirm('Are you sure you want to archive / delete this customer inquiry?')) return;
+      try {
+        const res = await fetch(`${AdminApp.API_BASE}/contact/${id}`, {
+          method: 'DELETE',
+          headers: AdminApp.getAuthHeaders()
+        });
+        if (res.ok) {
+          inquiriesList = inquiriesList.filter(i => i.id !== id);
+          renderInquiries();
+          AdminApp.showAdminToast('Inquiry permanently archived.', 'bi-trash-fill text-danger');
+        } else {
+          alert('Failed to delete inquiry');
+        }
+      } catch (err) {
+        console.error('Error deleting inquiry:', err);
       }
     }
   </script>

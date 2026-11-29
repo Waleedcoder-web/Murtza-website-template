@@ -1,6 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { requireAuth } = require('../middleware/auth');
+
+// Require Admin Auth for all mutating requests and auto-persist changes
+router.use((req, res, next) => {
+  if (req.method !== 'GET') {
+    res.on('finish', () => {
+      if (res.statusCode >= 200 && res.statusCode < 300 && db.savePersistentStore) {
+        db.savePersistentStore();
+      }
+    });
+    return requireAuth(req, res, next);
+  }
+  next();
+});
 
 // GET full storefront configuration (Hero slides, Special Offers heading/banner, and Deal Cards)
 router.get('/', async (req, res) => {

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us & Factory Inquiries - Snowtop Sports</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/responsive.css">
   <style>
     .contact-hero-banner {
       background: radial-gradient(circle at top, #1a1a1a 0%, #000000 100%);
@@ -83,7 +83,7 @@
   <header class="main-header">
     <div class="header-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo-black.png" alt="Snowtop Sports">
+        <img src="/images/logo-black.png" alt="Snowtop Sports">
       </a>
       <nav class="nav-menu">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
@@ -105,7 +105,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div class="mobile-nav-header">
-      <img src="assets/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
+      <img src="/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
       <button class="close-cart-btn" id="closeMobileDrawer">&times;</button>
     </div>
     <ul class="mobile-nav-links">
@@ -386,7 +386,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -459,9 +459,9 @@
     </div>
   </footer>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
   <script>
     const ADMIN_WHATSAPP = '923040999605';
 
@@ -498,20 +498,27 @@
         message: `Category: ${category}\nQuantity: ${quantity}\nCountry: ${country || 'Not specified'}\n\nClient Message:\n${message}`
       };
 
+      let isSuccess = false;
       try {
-        await fetch(`${getApiBase()}/contact`, {
+        const res = await fetch(`${getApiBase()}/contact`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.ok) isSuccess = true;
       } catch (err) {
-        console.warn('API submission error, proceeding with WhatsApp confirmation', err);
+        console.warn('API submission notice:', err);
       }
 
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<i class="bi bi-check2 me-1"></i> Inquiry Submitted!`;
-      if (successAlert) {
-        successAlert.classList.remove('d-none');
+      if (isSuccess) {
+        submitBtn.innerHTML = `<i class="bi bi-check2 me-1"></i> Inquiry Submitted!`;
+        if (successAlert) {
+          successAlert.classList.remove('d-none');
+        }
+      } else {
+        submitBtn.innerHTML = `<i class="bi bi-send-fill me-2"></i> Submit Inquiry Online`;
+        alert('We encountered an issue submitting your inquiry online. Redirecting to WhatsApp for instant response.');
       }
 
       // Automatically offer WhatsApp redirection with pre-filled details

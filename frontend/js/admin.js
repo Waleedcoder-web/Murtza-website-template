@@ -28,16 +28,17 @@ const AdminApp = {
   API_BASE: getApiBase(),
   resolveAssetUrl: resolveAssetUrl,
 
-  // Fallback initial data if server is started standalone
-  mockData: {
-    stats: {
-      totalProducts: 0,
-      activeCategories: 5,
-      totalInquiries: 0,
-      systemHealth: '100% Operational'
-    },
-    inquiries: [],
-    products: []
+  getAuthToken() {
+    return localStorage.getItem('snowtop_admin_token') || sessionStorage.getItem('snowtop_admin_token') || '';
+  },
+
+  getAuthHeaders(customHeaders = {}) {
+    const token = this.getAuthToken();
+    const headers = { 'Content-Type': 'application/json', ...customHeaders };
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
   },
 
   async checkHealth() {
@@ -54,19 +55,29 @@ const AdminApp = {
 
   async fetchStats() {
     try {
-      const res = await fetch(`${this.API_BASE}/stats`);
+      const res = await fetch(`${this.API_BASE}/stats`, {
+        headers: this.getAuthHeaders()
+      });
       if (res.ok) {
         return await res.json();
       }
     } catch (e) {
-      console.warn('Backend API not reachable, using local data', e);
+      console.warn('Backend API not reachable', e);
     }
-    return this.mockData.stats;
+    return {
+      totalProducts: 0,
+      activeCategories: 0,
+      totalInquiries: 0,
+      totalOrders: 0,
+      systemHealth: 'Offline'
+    };
   },
 
   async fetchInquiries() {
     try {
-      const res = await fetch(`${this.API_BASE}/contact`);
+      const res = await fetch(`${this.API_BASE}/contact`, {
+        headers: this.getAuthHeaders()
+      });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -74,7 +85,7 @@ const AdminApp = {
     } catch (e) {
       console.warn('API error fetching inquiries', e);
     }
-    return this.mockData.inquiries;
+    return [];
   },
 
   async fetchProducts() {
@@ -105,7 +116,7 @@ const AdminApp = {
 
       const res = await fetch(`${this.API_BASE}/products`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify({
           name: productData.name,
           price: productData.price,
@@ -121,15 +132,13 @@ const AdminApp = {
         this.showAdminToast(`Product "${created.name}" published to database & storefront!`, 'bi-check-circle-fill text-success');
         return created;
       }
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Failed to create product');
     } catch (e) {
       console.error('API error creating product:', e);
+      this.showAdminToast('Error creating product: ' + e.message, 'bi-exclamation-triangle-fill text-warning');
+      throw e;
     }
-
-    // Fallback local memory
-    productData.id = Date.now();
-    this.mockData.products.unshift(productData);
-    this.showAdminToast(`Product added locally: ${productData.name}`, 'bi-check-circle-fill text-success');
-    return productData;
   },
 
   async updateProduct(id, productData) {
@@ -141,7 +150,7 @@ const AdminApp = {
 
       const res = await fetch(`${this.API_BASE}/products/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify({
           name: productData.name,
           sku: productData.sku,
@@ -171,19 +180,20 @@ const AdminApp = {
   async deleteProduct(id) {
     try {
       const res = await fetch(`${this.API_BASE}/products/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: this.getAuthHeaders()
       });
       if (res.ok) {
         this.showAdminToast('Product deleted from database & catalog.', 'bi-trash-fill text-danger');
         return true;
       }
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Failed to delete product');
     } catch (e) {
       console.error('API error deleting product:', e);
+      this.showAdminToast('Error deleting product: ' + e.message, 'bi-exclamation-triangle-fill text-warning');
+      return false;
     }
-
-    this.mockData.products = this.mockData.products.filter(p => p.id !== id);
-    this.showAdminToast('Product removed.', 'bi-trash-fill text-danger');
-    return true;
   },
 
   async fetchCategories() {
@@ -203,7 +213,7 @@ const AdminApp = {
     try {
       const res = await fetch(`${this.API_BASE}/categories`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify(categoryData)
       });
       if (res.ok) {
@@ -224,7 +234,7 @@ const AdminApp = {
     try {
       const res = await fetch(`${this.API_BASE}/categories/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify(categoryData)
       });
       if (res.ok) {
@@ -243,7 +253,8 @@ const AdminApp = {
 
   async deleteCategory(id) {
     const res = await fetch(`${this.API_BASE}/categories/${id}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: this.getAuthHeaders()
     });
     if (res.ok) {
       const data = await res.json();
@@ -360,16 +371,61 @@ const AdminApp = {
 
   async replyToInquiry(id) {
     try {
-      await fetch(`${this.API_BASE}/contact/${id}/reply`, {
+      const res = await fetch(`${this.API_BASE}/contact/${id}/reply`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.getAuthHeaders(),
         body: JSON.stringify({ reply_notes: 'Response proposal sent.' })
       });
-    } catch (e) {}
+      if (res.ok) {
+        this.showAdminToast('Proposal & response dispatched!', 'bi-check-circle-fill text-success');
+        return true;
+      }
+      throw new Error('Failed to save reply');
+    } catch (e) {
+      this.showAdminToast('Error sending reply: ' + e.message, 'bi-exclamation-triangle-fill text-warning');
+      return false;
+    }
+  },
 
-    const inquiry = this.mockData.inquiries.find(i => i.id === id);
-    if (inquiry) inquiry.status = 'replied';
-    this.showAdminToast('Proposal & response dispatched!', 'bi-check-circle-fill text-success');
+  async fetchSettings() {
+    try {
+      const res = await fetch(`${this.API_BASE}/settings`);
+      if (res.ok) return await res.json();
+    } catch (e) {
+      console.warn('API error fetching settings', e);
+    }
+    return null;
+  },
+
+  async updateSettings(settingsData) {
+    try {
+      const res = await fetch(`${this.API_BASE}/settings`, {
+        method: 'PUT',
+        headers: this.getAuthHeaders(),
+        body: JSON.stringify(settingsData)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        this.showAdminToast('Site settings updated in database!', 'bi-check-circle-fill text-success');
+        return data.settings;
+      }
+    } catch (e) {
+      console.error('API error updating settings:', e);
+      this.showAdminToast('Failed to update settings', 'bi-exclamation-triangle-fill text-warning');
+    }
+    return null;
+  },
+
+  async fetchOrders() {
+    try {
+      const res = await fetch(`${this.API_BASE}/orders`, {
+        headers: this.getAuthHeaders()
+      });
+      if (res.ok) return await res.json();
+    } catch (e) {
+      console.warn('API error fetching orders', e);
+    }
+    return [];
   },
 
   showAdminToast(msg, iconClass = 'bi-bell-fill text-info') {

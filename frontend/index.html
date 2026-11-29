@@ -4,14 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Snowtop Sports - Premium Custom Sportswear & Uniforms</title>
-  <link rel="icon" type="image/png" href="assets/images/logo-black.png">
+  <meta name="description" content="Custom teamwear, sublimated jerseys, and athletic apparel engineered for peak performance. Order direct from Snowtop Sports.">
+  <meta property="og:title" content="Snowtop Sports - Premium Custom Sportswear & Uniforms">
+  <meta property="og:description" content="Custom teamwear, sublimated jerseys, and athletic apparel engineered for peak performance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/logo-black.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snowtop Sports - Premium Custom Sportswear & Uniforms">
+  <meta name="twitter:description" content="Custom teamwear, sublimated jerseys, and athletic apparel engineered for peak performance.">
 
   <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/main.css?v=2.4">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/all.min.css">
+  <link rel="stylesheet" href="/main.css?v=2.4">
+  <link rel="stylesheet" href="/responsive.css">
 </head>
 <body>
 
@@ -21,9 +28,9 @@
   <header class="main-header">
     <div class="header-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo-black.png" alt="Snowtop Sports Logo" class="logo-desktop-img">
-        <img src="assets/images/logo-icon-s.png" alt="Snowtop Sports Icon" class="logo-mobile-icon">
-        <img src="assets/images/logo-text-black.png" alt="SNOWTOP SPORTS" class="logo-mobile-text">
+        <img src="/images/logo-black.png" alt="Snowtop Sports Logo" class="logo-desktop-img">
+        <img src="/images/logo-icon-s.png" alt="Snowtop Sports Icon" class="logo-mobile-icon">
+        <img src="/images/logo-text-black.png" alt="SNOWTOP SPORTS" class="logo-mobile-text">
       </a>
 
       <nav class="nav-menu">
@@ -63,7 +70,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div class="mobile-nav-header">
-      <img src="assets/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
+      <img src="/images/logo-black.png" alt="Snowtop Sports" style="height: 38px;">
       <button class="close-cart-btn" id="closeMobileDrawer">&times;</button>
     </div>
     <!-- Mobile Drawer Search Bar -->
@@ -86,149 +93,60 @@
     </div>
   </div>
 
-  <!-- Hero 3D Parallax Carousel -->
+  <!-- Hero 3D Parallax Carousel (Loaded dynamically from database) -->
   <section class="hero-carousel" id="heroCarousel3D">
-    <!-- Slide 1 (3D Sports Arena - 7v7 / Compression) -->
-    <div class="hero-slide active" data-index="0">
-      <div class="hero-slide-left">
-        <div class="hero-left-bg" style="background-image: url('assets/images/3d-stadium-bg.jpg');"></div>
-        <div class="hero-left-overlay"></div>
-        <div class="hero-content">
-          <span class="hero-kicker">SNOWTOP 3D PERFORMANCE</span>
-          <h1 class="hero-title">NEXT-GEN 3D SPORT WEAR</h1>
-          <p class="hero-subtitle">Volumetric lighting, layered depth, and tournament-grade custom apparel engineered for champions.</p>
+    <div class="hero-slide active hero-loader-slide" data-index="0">
+      <div class="hero-slide-left d-flex align-items-center justify-content-center">
+        <div class="hero-left-bg" style="background: radial-gradient(circle at 30% 50%, #171b26 0%, #080a0f 100%);"></div>
+        <div class="hero-content text-start">
+          <div class="spinner-border text-primary spinner-border-sm mb-3" role="status"></div>
+          <h1 class="hero-title" style="letter-spacing: 1px;">LOADING SPORTSWEAR EXPERIENCE...</h1>
+          <p class="hero-subtitle">Connecting to live tournament apparel and custom uniform database...</p>
         </div>
-      </div>
-      <!-- Middle-Ground 3D Uniforms Lineup -->
-      <div class="hero-lineup-wrap">
-        <img src="assets/images/hero-jerseys-lineup-3d.png" alt="Custom Sublimated Rashguards Lineup" class="hero-lineup-img">
       </div>
       <div class="hero-slide-right">
-        <div class="hero-right-bg" style="background-image: url('assets/images/3d-stadium-bg.jpg');"></div>
-        
-        <!-- 360° 3D Turntable Showcase Stage -->
-        <div class="hero-turntable-stage" id="turntableStage">
-
-          <!-- Turntable 3D Rotating Platform & Model Viewport -->
-          <div class="turntable-viewport" id="turntableViewport">
-            <!-- Glowing 3D Pedestal Base -->
-            <div class="turntable-pedestal">
-              <div class="pedestal-outer-glow"></div>
-              <div class="pedestal-ring-neon ring-outer"></div>
-              <div class="pedestal-ring-neon ring-inner"></div>
-              <div class="pedestal-disc">
-                <div class="pedestal-crosshairs"></div>
-              </div>
-              <div class="pedestal-spotlight"></div>
-            </div>
-
-            <!-- 360° Rotating Model Rotator -->
-            <div class="turntable-rotator spinning" id="turntableRotator">
-              <!-- Model: Athlete Mannequin -->
-              <div class="turntable-model-wrap active" id="modelWrapDummy">
-                <img src="assets/images/hero-athlete-3d-new.png" alt="3D Pro Athlete Mannequin" class="turntable-model-img">
-                <div class="model-light-sheen"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Interactive Controls & Hint -->
-          <div class="turntable-footer">
-            <button type="button" class="turntable-spin-toggle" id="btnToggleSpin" title="Toggle Auto-Spin">
-              <i class="fa-solid fa-arrows-rotate"></i>
-              <span id="spinToggleText">Auto 360° Spin: ON</span>
-            </button>
-            <div class="turntable-drag-hint">
-              <i class="fa-solid fa-arrows-left-right"></i>
-              <span>Drag to spin 360°</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 2 (Championship Basketball Arena) -->
-    <div class="hero-slide" data-index="1">
-      <div class="hero-slide-left">
-        <div class="hero-left-bg" style="background-image: url('assets/images/3d-arena-bg-2.jpg');"></div>
-        <div class="hero-left-overlay"></div>
-        <div class="hero-content">
-          <span class="hero-kicker" style="background: rgba(255, 180, 0, 0.15); color: #ffb400; border-color: rgba(255, 180, 0, 0.45);">ELITE BASKETBALL & TEAMWEAR</span>
-          <h1 class="hero-title">DOMINATE THE COURT</h1>
-          <p class="hero-subtitle">Championship-grade custom sublimated jerseys, ultra-breathable speed mesh, and zero-fade dynamic colorways.</p>
-        </div>
-      </div>
-      <!-- Middle-Ground 3D Uniforms Lineup -->
-      <div class="hero-lineup-wrap">
-        <img src="assets/images/hero-jerseys-lineup-2.png" alt="Custom Sublimated Basketball Uniforms Lineup" class="hero-lineup-img">
-      </div>
-      <div class="hero-slide-right">
-        <div class="hero-right-bg" style="background-image: url('assets/images/3d-arena-bg-2.jpg');"></div>
-        <img src="assets/images/hero-athlete-3d-2.png" alt="3D Basketball Pro Athlete" class="hero-athlete-img">
+        <div class="hero-right-bg" style="background: #080a0f;"></div>
       </div>
     </div>
 
     <!-- 3D Controls -->
-    <div class="hero-controls">
+    <div class="hero-controls" style="display: none;">
       <button class="hero-ctrl-btn" id="heroPrevBtn" aria-label="Previous Slide"><i class="bi bi-chevron-left"></i></button>
       <button class="hero-ctrl-btn" id="heroNextBtn" aria-label="Next Slide"><i class="bi bi-chevron-right"></i></button>
     </div>
 
     <!-- 3D Progress Dots -->
-    <div class="hero-dots">
+    <div class="hero-dots" style="display: none;">
       <button class="hero-dot active" data-slide="0"></button>
-      <button class="hero-dot" data-slide="1"></button>
     </div>
   </section>
 
-  <!-- Sports Category Track (Marquee) -->
+  <!-- Sports Category Track (Loaded dynamically from database) -->
   <section class="sports-icons-section">
     <div class="sports-track-container">
       <div class="sports-track" id="sportsCategoryTrack">
-        <a href="catalogue.html?sport=7v7" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-7v7.png" alt="7v7 Football"></div>
-          <span class="sport-name">7v7</span>
-        </a>
-        <a href="catalogue.html?sport=american-football" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-american-football.png" alt="American Football"></div>
-          <span class="sport-name">American Football</span>
-        </a>
-        <a href="catalogue.html?sport=basketball" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-basketball.png" alt="Basketball"></div>
-          <span class="sport-name">Basketball</span>
-        </a>
-        <a href="catalogue.html?sport=baseball" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-baseball.png" alt="Baseball"></div>
-          <span class="sport-name">Baseball</span>
-        </a>
-        <a href="catalogue.html?sport=cheer" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-cheer.png" alt="Cheer"></div>
-          <span class="sport-name">Cheer</span>
-        </a>
-        <a href="catalogue.html?sport=hockey" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-hockey.png" alt="Ice Hockey"></div>
-          <span class="sport-name">Ice Hockey</span>
-        </a>
-        <a href="catalogue.html?sport=lacrosse" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-lacrosse.png" alt="Lacrosse"></div>
-          <span class="sport-name">Lacrosse</span>
-        </a>
-        <a href="catalogue.html?sport=soccer" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-soccer.png" alt="Soccer"></div>
-          <span class="sport-name">Soccer</span>
-        </a>
-        <a href="catalogue.html?sport=track" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-track.png" alt="Track & Field"></div>
-          <span class="sport-name">Track & Field</span>
-        </a>
-        <a href="catalogue.html?sport=volleyball" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-volleyball.png" alt="Volleyball"></div>
-          <span class="sport-name">Volleyball</span>
-        </a>
-        <a href="catalogue.html?sport=wrestling" class="sport-icon-card">
-          <div class="sport-icon-circle"><img src="assets/images/sport-wrestling.png" alt="Wrestling"></div>
-          <span class="sport-name">Wrestling</span>
-        </a>
+        <div class="text-center py-3 text-muted w-100 small">
+          <span class="spinner-border spinner-border-sm me-2 text-dark"></span>
+          <span>Loading sports categories from database...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers & Deals Section (Loaded dynamically from database) -->
+  <section class="deals-section" id="specialOffersSection">
+    <div class="full-container">
+      <div class="deals-heading">
+        <h2 id="specialOffersHeading">SPECIAL DEALS</h2>
+        <p id="specialOffersSubheading">Exclusive team discounts and package savings</p>
+      </div>
+      <div class="deals-grid">
+        <div class="deal-main-banner position-relative">
+          <!-- Dynamically populated by JS from /api/offers -->
+        </div>
+        <div class="deals-sub-grid" id="dealsSubGrid">
+          <!-- Dynamically populated by JS from /api/offers -->
+        </div>
       </div>
     </div>
   </section>
@@ -253,247 +171,11 @@
           <i class="bi bi-chevron-right"></i>
         </button>
 
-        <!-- Single Continuous Row Carousel Track -->
+        <!-- Single Continuous Row Carousel Track (Loaded dynamically from database) -->
         <div class="products-carousel-track" id="trendingProductsTrack">
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-1.jpg" alt="Stealth Blackout Carbon Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Stealth Blackout Carbon Rashguard</span>
-              </div>
-              <a href="product-details.html?id=1" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-2.jpg" alt="Royal Cyan & Navy Compression Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Royal Cyan & Navy Compression Top</span>
-              </div>
-              <a href="product-details.html?id=2" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-3.jpg" alt="Crimson Velocity Armor Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Crimson Velocity Armor Rashguard</span>
-              </div>
-              <a href="product-details.html?id=3" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-4.jpg" alt="Volt Yellow Sprint Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Volt Yellow Sprint Rashguard</span>
-              </div>
-              <a href="product-details.html?id=4" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-5.jpg" alt="Glacier White & Deep Navy Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Glacier White & Deep Navy Top</span>
-              </div>
-              <a href="product-details.html?id=5" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-6.jpg" alt="Hyper Sunset Orange Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Hyper Sunset Orange Rashguard</span>
-              </div>
-              <a href="product-details.html?id=6" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-7.jpg" alt="Emerald Matrix Honeycomb Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Emerald Matrix Honeycomb Top</span>
-              </div>
-              <a href="product-details.html?id=7" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-8.jpg" alt="Regal Purple Tournament Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Regal Purple Tournament Rashguard</span>
-              </div>
-              <a href="product-details.html?id=8" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-9.jpg" alt="Desert Sand Tactical Camo Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Desert Sand Tactical Camo Rashguard</span>
-              </div>
-              <a href="product-details.html?id=9" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-10.jpg" alt="Oceanic Teal & Mint Base Layer" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Oceanic Teal & Mint Base Layer</span>
-              </div>
-              <a href="product-details.html?id=10" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-11.jpg" alt="Solar Gold & Black Striker Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Solar Gold & Black Striker Top</span>
-              </div>
-              <a href="product-details.html?id=11" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-12.jpg" alt="Bloodline Maroon Armor Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Bloodline Maroon Armor Rashguard</span>
-              </div>
-              <a href="product-details.html?id=12" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-13.jpg" alt="Titanium Silver & Acid Lime Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Titanium Silver & Acid Lime Top</span>
-              </div>
-              <a href="product-details.html?id=13" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-14.jpg" alt="Cobalt Blue Cross-Trainer Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Cobalt Blue Cross-Trainer Rashguard</span>
-              </div>
-              <a href="product-details.html?id=14" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-15.jpg" alt="Shadow Charcoal & Red Speed Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Shadow Charcoal & Red Speed Top</span>
-              </div>
-              <a href="product-details.html?id=15" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-16.jpg" alt="Vortex Violet Performance Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Vortex Violet Performance Rashguard</span>
-              </div>
-              <a href="product-details.html?id=16" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-17.jpg" alt="Military Green Camo Tactical Top" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Military Green Camo Tactical Top</span>
-              </div>
-              <a href="product-details.html?id=17" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-18.jpg" alt="Electric Cyan & Magenta Duo Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Electric Cyan & Magenta Duo Rashguard</span>
-              </div>
-              <a href="product-details.html?id=18" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="bestsellers">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-19.jpg" alt="Pitch Black & Gold Foil Rashguard" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Pitch Black & Gold Foil Rashguard</span>
-              </div>
-              <a href="product-details.html?id=19" class="btn-customize-full">More Detail</a>
-            </div>
-          </div>
-
-          <div class="product-card" data-category="new">
-            <div class="product-card-inner">
-              <div class="product-img-wrap">
-                <img src="assets/images/products/rashguard-20.jpg" alt="Pure Frost Minimalist Base Layer" class="product-img">
-              </div>
-              <div class="product-info-row">
-                <span class="product-name text-uppercase">Pure Frost Minimalist Base Layer</span>
-              </div>
-              <a href="product-details.html?id=20" class="btn-customize-full">More Detail</a>
-            </div>
+          <div class="text-center py-5 w-100 text-muted" id="trendingProductsLoader" style="grid-column: 1 / -1; width: 100%;">
+            <div class="spinner-border text-dark spinner-border-sm me-2" role="status"></div>
+            <span>Loading performance gear catalog from database...</span>
           </div>
         </div>
       </div>
@@ -669,7 +351,7 @@
     <div class="full-container">
       <div class="footer-top">
         <div class="footer-logos">
-          <img src="assets/images/logo-white.png" alt="Snowtop Sports">
+          <img src="/images/logo-white.png" alt="Snowtop Sports">
         </div>
         <div class="social-links">
           <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -795,9 +477,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/main.js?v=2.4"></script>
+  <script src="/bootstrap.bundle.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js?v=2.4"></script>
   <script>
     function getApiBase() {
       if (window.location.protocol === 'file:') return 'http://localhost:5000/api';
@@ -837,7 +519,7 @@
               const linkSlug = encodeURIComponent(c.slug || c.name.toLowerCase());
               catHtml += `
                 <a href="catalogue.html?sport=${linkSlug}" class="sport-icon-card">
-                  <div class="sport-icon-circle"><img src="${iconUrl}" alt="${c.name}" onerror="this.src='assets/images/sport-7v7.png'"></div>
+                  <div class="sport-icon-circle"><img src="${iconUrl}" alt="${c.name}" onerror="this.src='/images/sport-7v7.png'"></div>
                   <span class="sport-name">${c.name}</span>
                 </a>
               `;
@@ -855,29 +537,35 @@
         if (res.ok) {
           const products = await res.json();
           const track = document.getElementById('trendingProductsTrack');
-          if (track && Array.isArray(products) && products.length > 0) {
-            let html = '';
-            products.forEach(p => {
-              let img = resolveAssetUrl(p.image);
-              html += `
-                <div class="product-card" data-category="${(p.category || 'new').toLowerCase().replace(/\s+/g, '')}">
-                  <div class="product-card-inner">
-                    <div class="product-img-wrap">
-                      <img src="${img}" alt="${p.name}" class="product-img">
+          if (track) {
+            if (Array.isArray(products) && products.length > 0) {
+              let html = '';
+              products.forEach(p => {
+                let img = resolveAssetUrl(p.image);
+                html += `
+                  <div class="product-card" data-category="${(p.category || 'new').toLowerCase().replace(/\s+/g, '')}">
+                    <div class="product-card-inner">
+                      <div class="product-img-wrap">
+                        <img src="${img}" alt="${p.name}" class="product-img">
+                      </div>
+                      <div class="product-info-row">
+                        <span class="product-name text-uppercase">${p.name}</span>
+                      </div>
+                      <a href="product-details.html?id=${p.id}" class="btn-customize-full">More Detail</a>
                     </div>
-                    <div class="product-info-row">
-                      <span class="product-name text-uppercase">${p.name}</span>
-                    </div>
-                    <a href="product-details.html?id=${p.id}" class="btn-customize-full">More Detail</a>
                   </div>
-                </div>
-              `;
-            });
-            track.innerHTML = html;
+                `;
+              });
+              track.innerHTML = html;
+            } else {
+              track.innerHTML = '<div class="text-center py-5 w-100 text-muted">No products currently listed in database.</div>';
+            }
           }
         }
       } catch (e) {
         console.warn('Could not load trending products from API', e);
+        const track = document.getElementById('trendingProductsTrack');
+        if (track) track.innerHTML = '<div class="text-center py-5 w-100 text-muted">Connecting to database...</div>';
       }
 
       // 2. Fetch Storefront Offers & Hero Slides
@@ -912,7 +600,7 @@
             setupFeaturedBannersRotation(featBanners);
           }
 
-          // B. The 6 Deal Cards
+          // B. The Deal Cards
           if (Array.isArray(data.deals) && data.deals.length > 0) {
             const subGrid = document.getElementById('dealsSubGrid');
             if (subGrid) {
@@ -933,13 +621,20 @@
             }
           }
 
-          // C. Hero Carousel Slides (Multiple Banners Support)
-          if (Array.isArray(data.hero) && data.hero.length > 0) {
+          // C. Hero Carousel Slides (Loaded from Database / API)
+          if (data && Array.isArray(data.hero) && data.hero.length > 0) {
             setupDynamicHeroCarousel(data.hero);
+          } else {
+            if (typeof window.initHeroTurntable === 'function') {
+              window.initHeroTurntable();
+            }
           }
         }
       } catch (e) {
         console.warn('Could not load storefront offers from API', e);
+        if (typeof window.initHeroTurntable === 'function') {
+          window.initHeroTurntable();
+        }
       }
     });
 
@@ -952,11 +647,11 @@
 
       heroList.forEach((h, idx) => {
         // Image 1 (Left 70% Background Cover behind text)
-        const leftImg = h.banner_image ? resolveAssetUrl(h.banner_image) : resolveAssetUrl('assets/images/3d-stadium-bg.jpg');
+        const leftImg = h.banner_image ? resolveAssetUrl(h.banner_image) : resolveAssetUrl('/images/3d-stadium-bg.jpg');
         // Image 2 (Right 30% Athlete Cutout / Photo)
         const athleteImg = h.athlete_image ? resolveAssetUrl(h.athlete_image) : '';
         // Image 3 (Middle-ground 5-Uniforms Lineup Cutout)
-        const lineupImg = h.lineup_image ? resolveAssetUrl(h.lineup_image) : resolveAssetUrl('assets/images/hero-jerseys-lineup-3d.png');
+        const lineupImg = h.lineup_image ? resolveAssetUrl(h.lineup_image) : resolveAssetUrl('/images/hero-jerseys-lineup-3d.png');
         const isActive = idx === 0 ? 'active' : '';
 
         slidesHtml += `
@@ -979,10 +674,31 @@
             <div class="hero-lineup-wrap">
               <img src="${lineupImg}" alt="Custom Sublimated Lineup" class="hero-lineup-img">
             </div>` : ''}
-            <!-- RIGHT 30% SECTION: Dedicated to Athlete Cutout grounded top-to-bottom -->
+            <!-- RIGHT 30% SECTION: Dedicated to Athlete Cutout with 360° Turntable Rotating Stage -->
             <div class="hero-slide-right">
               <div class="hero-right-bg" style="background-image: url('${leftImg}');"></div>
-              ${athleteImg ? `<img src="${athleteImg}" alt="Featured Athlete" class="hero-athlete-img">` : ''}
+              ${athleteImg ? `
+              <div class="hero-turntable-stage">
+                <div class="turntable-viewport">
+                  <!-- Glowing 3D Base Pedestal Platform (Rotating circular neon rings) -->
+                  <div class="turntable-pedestal">
+                    <div class="pedestal-outer-glow"></div>
+                    <div class="pedestal-ring-neon ring-outer"></div>
+                    <div class="pedestal-ring-neon ring-inner"></div>
+                    <div class="pedestal-disc">
+                      <div class="pedestal-crosshairs"></div>
+                    </div>
+                    <div class="pedestal-spotlight"></div>
+                  </div>
+                  <!-- Athlete Presentation on 3D Pedestal Stage -->
+                  <div class="turntable-rotator">
+                    <div class="turntable-model-wrap active">
+                      <img src="${athleteImg}" alt="Featured Athlete" class="hero-athlete-img turntable-model-img">
+                      <div class="model-light-sheen"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>` : ''}
             </div>
           </div>
         `;
@@ -1012,6 +728,11 @@
         window.refreshHeroCarousel();
       } else {
         bindHeroControls();
+      }
+
+      // Re-initialize 360° Turntable stages on all dynamic slides
+      if (typeof window.initHeroTurntable === 'function') {
+        window.initHeroTurntable();
       }
 
       // Initialize interactive 3D Mouse Parallax
@@ -1102,9 +823,13 @@
       });
 
       function resetTimer() {
-        if (window._heroTimer) clearInterval(window._heroTimer);
+        if (window._heroTimer) clearTimeout(window._heroTimer);
         if (slides.length > 1) {
-          window._heroTimer = setInterval(nextSlide, 5000);
+          const delay = currentIdx === 0 ? 2150 : 4500;
+          window._heroTimer = setTimeout(() => {
+            nextSlide();
+            resetTimer();
+          }, delay);
         }
       }
 
