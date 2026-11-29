@@ -217,6 +217,7 @@ router.post('/change-password', async (req, res) => {
       if (fbUser) {
         if (verifyPassword(currPass, fbUser.password_hash)) {
           fbUser.password_hash = hashPassword(newPass);
+          if (db.savePersistentStore) db.savePersistentStore();
           userFound = true;
         } else if (!userFound) {
           return res.status(401).json({ success: false, error: 'Current password is incorrect.' });

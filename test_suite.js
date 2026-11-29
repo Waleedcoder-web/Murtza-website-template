@@ -181,6 +181,25 @@ async function runTests() {
     const contactReply = await request('PATCH', `/api/contact/${inquiryId}/reply`, { reply_notes: 'Quote sent by email' }, authHeaders);
     assert(contactReply.status === 200 && contactReply.data.reply_notes === 'Quote sent by email', 'Admin replies to inquiry');
 
+    // 6b. Site Settings Validation & Updates
+    console.log('\n--- 6b. Settings Form Validation ---');
+    const badEmailSettings = await request('PUT', '/api/settings', { email: 'not-an-email' }, authHeaders);
+    assert(badEmailSettings.status === 400, 'PUT /api/settings with invalid email rejected with 400');
+
+    const badPhoneSettings = await request('PUT', '/api/settings', { phone: '123' }, authHeaders);
+    assert(badPhoneSettings.status === 400, 'PUT /api/settings with short phone rejected with 400');
+
+    const validSettings = await request('PUT', '/api/settings', {
+      site_name: 'Snowtop Sports Elite',
+      email: 'snowtopsports@gmail.com',
+      phone: '+92 304 0999605',
+      address: 'Defence Road, Near GEPCO Office, Sialkot, Pakistan'
+    }, authHeaders);
+    assert(validSettings.status === 200 && validSettings.data.settings.site_name === 'Snowtop Sports Elite', 'PUT /api/settings saves valid settings');
+
+    // Restore default site name
+    await request('PUT', '/api/settings', { site_name: 'Snowtop Sports' }, authHeaders);
+
     // 7. Disk Persistence Check
     console.log('\n--- 7. Zero-Loss Disk Persistence ---');
     const persistentStorePath = path.join(__dirname, 'backend', 'src', 'db', 'persistent_store.json');

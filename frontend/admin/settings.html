@@ -136,7 +136,7 @@
       <div class="row g-4">
         <!-- Left Column: Site Info & Footer Form -->
         <div class="col-lg-8">
-          <form id="settingsForm" onsubmit="handleSaveSettings(event)">
+          <form id="settingsForm" novalidate onsubmit="handleSaveSettings(event)">
             <!-- Card 1: Contact & Communication -->
             <div class="admin-card mb-4 animate-fade-in-up delay-1">
               <div class="admin-card-header">
@@ -148,28 +148,34 @@
               <div class="p-4">
                 <div class="row g-3">
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Customer Support Phone</label>
+                    <label class="form-label small fw-bold text-dark">Customer Support Phone <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setPhone" placeholder="+92 304 0999605" required>
+                    <div class="invalid-feedback" id="setPhoneFeedback">Please enter a valid phone number (7-18 digits).</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">WhatsApp Direct Number</label>
+                    <label class="form-label small fw-bold text-dark">WhatsApp Direct Number <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setWhatsApp" placeholder="+92 304 0999605" required>
+                    <div class="invalid-feedback" id="setWhatsAppFeedback">Please enter a valid WhatsApp number (7-18 digits with country code).</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Official Contact Email</label>
+                    <label class="form-label small fw-bold text-dark">Official Contact Email <span class="text-danger">*</span></label>
                     <input type="email" class="form-control form-control-glass" id="setEmail" placeholder="snowtopsports@gmail.com" required>
+                    <div class="invalid-feedback" id="setEmailFeedback">Please enter a valid official email address.</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Store / Brand Name</label>
-                    <input type="text" class="form-control form-control-glass" id="setSiteName" placeholder="Snowtop Sports">
+                    <label class="form-label small fw-bold text-dark">Store / Brand Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control form-control-glass" id="setSiteName" placeholder="Snowtop Sports" required>
+                    <div class="invalid-feedback" id="setSiteNameFeedback">Store / Brand Name must be at least 2 characters.</div>
                   </div>
                   <div class="col-12">
-                    <label class="form-label small fw-bold text-dark">Factory Physical Address</label>
+                    <label class="form-label small fw-bold text-dark">Factory Physical Address <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setAddress" placeholder="Defence Road, Near GEPCO Office, Sialkot, Pakistan" required>
+                    <div class="invalid-feedback" id="setAddressFeedback">Factory Physical Address must be at least 5 characters.</div>
                   </div>
                   <div class="col-12">
-                    <label class="form-label small fw-bold text-dark">Worldwide Shipping Statement</label>
-                    <input type="text" class="form-control form-control-glass" id="setShipping" placeholder="Worldwide Express Delivery (USA, UK, Europe, Australia)">
+                    <label class="form-label small fw-bold text-dark">Worldwide Shipping Statement <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control form-control-glass" id="setShipping" placeholder="Worldwide Express Delivery (USA, UK, Europe, Australia)" required>
+                    <div class="invalid-feedback" id="setShippingFeedback">Worldwide shipping statement must be at least 5 characters.</div>
                   </div>
                 </div>
               </div>
@@ -186,20 +192,24 @@
               <div class="p-4">
                 <div class="row g-3">
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Weekday Production Hours</label>
+                    <label class="form-label small fw-bold text-dark">Weekday Production Hours <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setHoursWeekday" placeholder="Monday – Saturday: 09:00 – 20:00 PKT" required>
+                    <div class="invalid-feedback" id="setHoursWeekdayFeedback">Weekday production hours are required.</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Weekend Schedule</label>
+                    <label class="form-label small fw-bold text-dark">Weekend Schedule <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setHoursWeekend" placeholder="Sunday: Production Only" required>
+                    <div class="invalid-feedback" id="setHoursWeekendFeedback">Weekend schedule is required.</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">WhatsApp Online Support Hours</label>
+                    <label class="form-label small fw-bold text-dark">WhatsApp Online Support Hours <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setSupportHours" placeholder="WhatsApp Support: 24/7 Available" required>
+                    <div class="invalid-feedback" id="setSupportHoursFeedback">WhatsApp support hours are required.</div>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark">Order Dispatch Cycle</label>
+                    <label class="form-label small fw-bold text-dark">Order Dispatch Cycle <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-glass" id="setDispatchInfo" placeholder="Order Dispatch: Worldwide Daily" required>
+                    <div class="invalid-feedback" id="setDispatchInfoFeedback">Order dispatch cycle is required.</div>
                   </div>
                 </div>
               </div>
@@ -215,8 +225,9 @@
               </div>
               <div class="p-4">
                 <div class="mb-3">
-                  <label class="form-label small fw-bold text-dark">About Company Bio</label>
+                  <label class="form-label small fw-bold text-dark">About Company Bio <span class="text-danger">*</span></label>
                   <textarea class="form-control form-control-glass" rows="3" id="setAboutText" required placeholder="Premier manufacturer & exporter of 100% bespoke sublimated sports uniforms..."></textarea>
+                  <div class="invalid-feedback" id="setAboutTextFeedback">About Company Bio must be at least 10 characters.</div>
                 </div>
                 <div class="row g-3 mb-3">
                   <div class="col-md-4">
@@ -233,8 +244,9 @@
                   </div>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label small fw-bold text-dark">Footer Copyright Text</label>
-                  <input type="text" class="form-control form-control-glass" id="setCopyright" placeholder="© 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear.">
+                  <label class="form-label small fw-bold text-dark">Footer Copyright Text <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control form-control-glass" id="setCopyright" placeholder="© 2026 Snowtop Sports. All Rights Reserved. Precision Custom Sportswear & Sublimated Teamwear." required>
+                  <div class="invalid-feedback" id="setCopyrightFeedback">Footer copyright text is required.</div>
                 </div>
               </div>
             </div>
@@ -258,21 +270,24 @@
               </div>
             </div>
             <div class="p-4">
-              <form id="passwordForm" onsubmit="handleChangePassword(event)">
+              <form id="passwordForm" novalidate onsubmit="handleChangePassword(event)">
                 <div class="alert alert-light border small text-muted mb-3">
                   <i class="bi bi-shield-check text-success me-1"></i> Passwords are protected using salted PBKDF2 cryptographic hashing.
                 </div>
                 <div class="mb-3">
-                  <label class="form-label small fw-bold text-dark">Current Password</label>
+                  <label class="form-label small fw-bold text-dark">Current Password <span class="text-danger">*</span></label>
                   <input type="password" class="form-control form-control-glass" id="currPassword" required placeholder="Enter current password">
+                  <div class="invalid-feedback" id="currPasswordFeedback">Current password is required.</div>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label small fw-bold text-dark">New Password</label>
+                  <label class="form-label small fw-bold text-dark">New Password <span class="text-danger">*</span></label>
                   <input type="password" class="form-control form-control-glass" id="newPassword" minlength="8" required placeholder="Minimum 8 characters">
+                  <div class="invalid-feedback" id="newPasswordFeedback">New password must be at least 8 characters long.</div>
                 </div>
                 <div class="mb-4">
-                  <label class="form-label small fw-bold text-dark">Confirm New Password</label>
+                  <label class="form-label small fw-bold text-dark">Confirm New Password <span class="text-danger">*</span></label>
                   <input type="password" class="form-control form-control-glass" id="confirmPassword" minlength="8" required placeholder="Re-type new password">
+                  <div class="invalid-feedback" id="confirmPasswordFeedback">Passwords do not match. Please re-enter.</div>
                 </div>
                 <button type="submit" class="btn-glass btn-glass-primary w-100 py-2 fw-bold" id="changePassBtn">
                   <i class="bi bi-key-fill me-1"></i> Update Admin Password
@@ -290,7 +305,152 @@
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       await loadSettings();
+      setupLiveValidation();
     });
+
+    // Validation rules & helpers
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldValidity(inputEl, isValid, errorMsg = '') {
+      if (!inputEl) return;
+      const feedbackEl = document.getElementById(inputEl.id + 'Feedback') || inputEl.parentNode.querySelector('.invalid-feedback');
+      if (isValid) {
+        inputEl.classList.remove('is-invalid');
+        inputEl.classList.add('is-valid');
+      } else {
+        inputEl.classList.remove('is-valid');
+        inputEl.classList.add('is-invalid');
+        if (feedbackEl && errorMsg) {
+          feedbackEl.textContent = errorMsg;
+        }
+      }
+    }
+
+    function resetFieldValidity(inputEl) {
+      if (!inputEl) return;
+      inputEl.classList.remove('is-invalid', 'is-valid');
+    }
+
+    function setupLiveValidation() {
+      // Settings form fields
+      const settingsValidations = [
+        {
+          id: 'setPhone',
+          validate: val => {
+            const digits = val.replace(/[^\d]/g, '');
+            return digits.length >= 7 && digits.length <= 18;
+          },
+          msg: 'Please enter a valid phone number (7-18 digits).'
+        },
+        {
+          id: 'setWhatsApp',
+          validate: val => {
+            const digits = val.replace(/[^\d]/g, '');
+            return digits.length >= 7 && digits.length <= 18;
+          },
+          msg: 'Please enter a valid WhatsApp number (7-18 digits with country code).'
+        },
+        {
+          id: 'setEmail',
+          validate: val => EMAIL_REGEX.test(val.trim()),
+          msg: 'Please enter a valid official email address.'
+        },
+        {
+          id: 'setSiteName',
+          validate: val => val.trim().length >= 2,
+          msg: 'Store / Brand Name must be at least 2 characters.'
+        },
+        {
+          id: 'setAddress',
+          validate: val => val.trim().length >= 5,
+          msg: 'Factory Physical Address must be at least 5 characters.'
+        },
+        {
+          id: 'setShipping',
+          validate: val => val.trim().length >= 5,
+          msg: 'Worldwide shipping statement must be at least 5 characters.'
+        },
+        {
+          id: 'setHoursWeekday',
+          validate: val => val.trim().length >= 3,
+          msg: 'Weekday production hours are required.'
+        },
+        {
+          id: 'setHoursWeekend',
+          validate: val => val.trim().length >= 3,
+          msg: 'Weekend schedule is required.'
+        },
+        {
+          id: 'setSupportHours',
+          validate: val => val.trim().length >= 3,
+          msg: 'WhatsApp support hours are required.'
+        },
+        {
+          id: 'setDispatchInfo',
+          validate: val => val.trim().length >= 3,
+          msg: 'Order dispatch cycle is required.'
+        },
+        {
+          id: 'setAboutText',
+          validate: val => val.trim().length >= 10,
+          msg: 'About Company Bio must be at least 10 characters.'
+        },
+        {
+          id: 'setCopyright',
+          validate: val => val.trim().length >= 5,
+          msg: 'Footer copyright text is required.'
+        }
+      ];
+
+      settingsValidations.forEach(({ id, validate, msg }) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', () => {
+            if (el.classList.contains('is-invalid') || el.classList.contains('is-valid')) {
+              setFieldValidity(el, validate(el.value), msg);
+            }
+          });
+          el.addEventListener('blur', () => {
+            if (el.value.trim() !== '') {
+              setFieldValidity(el, validate(el.value), msg);
+            }
+          });
+        }
+      });
+
+      // Password form fields live validation
+      const currPassEl = document.getElementById('currPassword');
+      const newPassEl = document.getElementById('newPassword');
+      const confirmPassEl = document.getElementById('confirmPassword');
+
+      if (currPassEl) {
+        currPassEl.addEventListener('input', () => {
+          if (currPassEl.classList.contains('is-invalid') || currPassEl.classList.contains('is-valid')) {
+            setFieldValidity(currPassEl, currPassEl.value.trim().length > 0, 'Current password is required.');
+          }
+        });
+      }
+
+      if (newPassEl) {
+        newPassEl.addEventListener('input', () => {
+          if (newPassEl.classList.contains('is-invalid') || newPassEl.classList.contains('is-valid')) {
+            setFieldValidity(newPassEl, newPassEl.value.length >= 8, 'New password must be at least 8 characters long.');
+          }
+          if (confirmPassEl.value) {
+            setFieldValidity(confirmPassEl, confirmPassEl.value === newPassEl.value && confirmPassEl.value.length >= 8, 'Passwords do not match. Please re-enter.');
+          }
+        });
+      }
+
+      if (confirmPassEl) {
+        confirmPassEl.addEventListener('input', () => {
+          if (confirmPassEl.classList.contains('is-invalid') || confirmPassEl.classList.contains('is-valid')) {
+            const matches = confirmPassEl.value === newPassEl.value && confirmPassEl.value.length >= 8;
+            setFieldValidity(confirmPassEl, matches, matches ? '' : 'Passwords do not match. Please re-enter.');
+          }
+        });
+      }
+    }
 
     async function loadSettings() {
       try {
@@ -320,6 +480,101 @@
 
     async function handleSaveSettings(e) {
       e.preventDefault();
+
+      // Validate all settings fields
+      const validations = [
+        {
+          id: 'setPhone',
+          validate: val => {
+            const digits = val.replace(/[^\d]/g, '');
+            return digits.length >= 7 && digits.length <= 18;
+          },
+          msg: 'Please enter a valid phone number (7-18 digits).'
+        },
+        {
+          id: 'setWhatsApp',
+          validate: val => {
+            const digits = val.replace(/[^\d]/g, '');
+            return digits.length >= 7 && digits.length <= 18;
+          },
+          msg: 'Please enter a valid WhatsApp number (7-18 digits with country code).'
+        },
+        {
+          id: 'setEmail',
+          validate: val => EMAIL_REGEX.test(val.trim()),
+          msg: 'Please enter a valid official email address.'
+        },
+        {
+          id: 'setSiteName',
+          validate: val => val.trim().length >= 2,
+          msg: 'Store / Brand Name must be at least 2 characters.'
+        },
+        {
+          id: 'setAddress',
+          validate: val => val.trim().length >= 5,
+          msg: 'Factory Physical Address must be at least 5 characters.'
+        },
+        {
+          id: 'setShipping',
+          validate: val => val.trim().length >= 5,
+          msg: 'Worldwide shipping statement must be at least 5 characters.'
+        },
+        {
+          id: 'setHoursWeekday',
+          validate: val => val.trim().length >= 3,
+          msg: 'Weekday production hours are required.'
+        },
+        {
+          id: 'setHoursWeekend',
+          validate: val => val.trim().length >= 3,
+          msg: 'Weekend schedule is required.'
+        },
+        {
+          id: 'setSupportHours',
+          validate: val => val.trim().length >= 3,
+          msg: 'WhatsApp support hours are required.'
+        },
+        {
+          id: 'setDispatchInfo',
+          validate: val => val.trim().length >= 3,
+          msg: 'Order dispatch cycle is required.'
+        },
+        {
+          id: 'setAboutText',
+          validate: val => val.trim().length >= 10,
+          msg: 'About Company Bio must be at least 10 characters.'
+        },
+        {
+          id: 'setCopyright',
+          validate: val => val.trim().length >= 5,
+          msg: 'Footer copyright text is required.'
+        }
+      ];
+
+      let isFormValid = true;
+      let firstInvalidEl = null;
+
+      validations.forEach(({ id, validate, msg }) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const valid = validate(el.value);
+          setFieldValidity(el, valid, msg);
+          if (!valid) {
+            isFormValid = false;
+            if (!firstInvalidEl) firstInvalidEl = el;
+          }
+        }
+      });
+
+      if (!isFormValid) {
+        if (firstInvalidEl) {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstInvalidEl.focus();
+        }
+        AdminApp.showAdminToast('Please correct the highlighted fields before saving.', 'bi-exclamation-triangle-fill text-danger');
+        return;
+      }
+
       const saveBtn = document.getElementById('saveSettingsBtn');
       saveBtn.disabled = true;
       saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving to Database...';
@@ -369,13 +624,45 @@
 
     async function handleChangePassword(e) {
       e.preventDefault();
-      const currPass = document.getElementById('currPassword').value;
-      const newPass = document.getElementById('newPassword').value;
-      const confirmPass = document.getElementById('confirmPassword').value;
+      const currPassEl = document.getElementById('currPassword');
+      const newPassEl = document.getElementById('newPassword');
+      const confirmPassEl = document.getElementById('confirmPassword');
       const passBtn = document.getElementById('changePassBtn');
 
-      if (newPass !== confirmPass) {
-        alert('New passwords do not match. Please re-enter.');
+      const currPass = currPassEl.value.trim();
+      const newPass = newPassEl.value;
+      const confirmPass = confirmPassEl.value;
+
+      let valid = true;
+      let firstInvalid = null;
+
+      if (!currPass) {
+        setFieldValidity(currPassEl, false, 'Current password is required.');
+        valid = false;
+        if (!firstInvalid) firstInvalid = currPassEl;
+      } else {
+        setFieldValidity(currPassEl, true);
+      }
+
+      if (!newPass || newPass.length < 8) {
+        setFieldValidity(newPassEl, false, 'New password must be at least 8 characters long.');
+        valid = false;
+        if (!firstInvalid) firstInvalid = newPassEl;
+      } else {
+        setFieldValidity(newPassEl, true);
+      }
+
+      if (!confirmPass || confirmPass !== newPass) {
+        setFieldValidity(confirmPassEl, false, 'Passwords do not match. Please re-enter.');
+        valid = false;
+        if (!firstInvalid) firstInvalid = confirmPassEl;
+      } else {
+        setFieldValidity(confirmPassEl, true);
+      }
+
+      if (!valid) {
+        if (firstInvalid) firstInvalid.focus();
+        AdminApp.showAdminToast('Please resolve password requirements before submitting.', 'bi-exclamation-triangle-fill text-danger');
         return;
       }
 
@@ -409,16 +696,21 @@
           })
         });
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.ok && data.success) {
           AdminApp.showAdminToast('Admin password updated successfully!', 'bi-shield-check text-success');
           document.getElementById('passwordForm').reset();
+          resetFieldValidity(currPassEl);
+          resetFieldValidity(newPassEl);
+          resetFieldValidity(confirmPassEl);
         } else {
-          alert(data.error || 'Failed to update password');
+          setFieldValidity(currPassEl, false, data.error || 'Failed to update password');
+          currPassEl.focus();
+          AdminApp.showAdminToast(data.error || 'Failed to update password. Check your current password.', 'bi-exclamation-triangle-fill text-danger');
         }
       } catch (err) {
         console.error('Password change error:', err);
-        alert('Error changing password');
+        AdminApp.showAdminToast('Error changing password: ' + err.message, 'bi-exclamation-triangle-fill text-danger');
       } finally {
         passBtn.disabled = false;
         passBtn.innerHTML = '<i class="bi bi-key-fill me-1"></i> Update Admin Password';

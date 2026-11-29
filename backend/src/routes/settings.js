@@ -29,6 +29,40 @@ router.put('/', requireAuth, async (req, res) => {
     proofs_badge, copyright_text
   } = req.body;
 
+  // Validation
+  if (email !== undefined) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email.trim())) {
+      return res.status(400).json({ success: false, error: 'A valid official contact email address is required.' });
+    }
+  }
+
+  if (phone !== undefined) {
+    const cleanDigits = phone.replace(/[^\d]/g, '');
+    if (!phone || cleanDigits.length < 7 || cleanDigits.length > 18) {
+      return res.status(400).json({ success: false, error: 'Customer support phone must contain between 7 and 18 digits.' });
+    }
+  }
+
+  if (whatsapp !== undefined) {
+    const cleanDigits = whatsapp.replace(/[^\d]/g, '');
+    if (!whatsapp || cleanDigits.length < 7 || cleanDigits.length > 18) {
+      return res.status(400).json({ success: false, error: 'WhatsApp number must contain between 7 and 18 digits with country code.' });
+    }
+  }
+
+  if (site_name !== undefined && (!site_name || site_name.trim().length < 2)) {
+    return res.status(400).json({ success: false, error: 'Store / Brand name must be at least 2 characters long.' });
+  }
+
+  if (address !== undefined && (!address || address.trim().length < 5)) {
+    return res.status(400).json({ success: false, error: 'Physical factory address must be at least 5 characters long.' });
+  }
+
+  if (about_text !== undefined && (!about_text || about_text.trim().length < 10)) {
+    return res.status(400).json({ success: false, error: 'About Us description must be at least 10 characters long.' });
+  }
+
   try {
     if (db.getIsConnected()) {
       const result = await db.query(

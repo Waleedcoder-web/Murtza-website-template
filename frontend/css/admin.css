@@ -726,6 +726,26 @@ body.admin-body {
   outline: none;
 }
 
+.form-control-glass.is-invalid,
+.form-select-glass.is-invalid {
+  border-color: #dc3545 !important;
+  background-color: rgba(254, 242, 242, 0.95) !important;
+  box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.15) !important;
+}
+
+.form-control-glass.is-valid,
+.form-select-glass.is-valid {
+  border-color: #198754 !important;
+  background-color: rgba(240, 253, 244, 0.95) !important;
+  box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.12) !important;
+}
+
+.invalid-feedback {
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
 /* ==========================================================================
    Frosted Glass Modal
    ========================================================================== */
