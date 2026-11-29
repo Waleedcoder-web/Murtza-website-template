@@ -173,9 +173,14 @@
 
         <!-- Single Continuous Row Carousel Track (Loaded dynamically from database) -->
         <div class="products-carousel-track" id="trendingProductsTrack">
-          <div class="text-center py-5 w-100 text-muted" id="trendingProductsLoader" style="grid-column: 1 / -1; width: 100%;">
-            <div class="spinner-border text-dark spinner-border-sm me-2" role="status"></div>
-            <span>Loading performance gear catalog from database...</span>
+          <div class="catalogue-loader-wrapper col-12 text-center py-5" style="grid-column: 1 / -1; width: 100%;">
+            <div class="loader">
+              <div class="circle"></div>
+              <div class="circle"></div>
+              <div class="circle"></div>
+              <div class="circle"></div>
+            </div>
+            <p class="text-muted fw-bold mt-3" style="letter-spacing: 0.5px;">Loading Performance Apparel...</p>
           </div>
         </div>
       </div>

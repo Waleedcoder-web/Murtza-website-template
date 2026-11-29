@@ -196,9 +196,14 @@
             <!-- Central Product Mockup Display -->
             <div class="d-flex align-items-center justify-content-center w-100 position-relative" style="min-height: 380px;">
               <img id="customizerProductImg" src="" alt="Customizer Uniform Preview" style="display: none; max-height: 420px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 15px 35px rgba(0,0,0,0.15)); transition: all 0.3s ease;">
-              <div id="customizerImgSpinner" class="text-center py-5">
-                <div class="spinner-border text-dark mb-2" role="status"></div>
-                <div class="small text-muted fw-semibold">Loading 3D Uniform Preview...</div>
+              <div id="customizerImgSpinner" class="catalogue-loader-wrapper text-center py-5">
+                <div class="loader">
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                </div>
+                <p class="text-muted fw-bold mt-3" style="letter-spacing: 0.5px;">Loading 3D Uniform Preview...</p>
               </div>
             </div>
 
@@ -222,7 +227,15 @@
               Explore our factory apparel lineup below. Select any style to preview and build your custom team kit:
             </p>
             <div class="d-flex gap-3 overflow-auto pb-2" id="customizerProductSwitcher" style="scrollbar-width: thin;">
-              <!-- Populated dynamically via JS -->
+              <div class="catalogue-loader-wrapper py-3 text-center w-100">
+                <div class="loader loader-sm">
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                  <div class="circle"></div>
+                </div>
+                <span class="text-muted small fw-semibold mt-2 d-block">Loading Available Styles...</span>
+              </div>
             </div>
           </div>
         </div>

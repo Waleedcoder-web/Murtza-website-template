@@ -1115,4 +1115,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   loadDynamicSiteFooter();
+
+  // ==========================================
+  // Universal Brand Page Preloader (From Catalogue)
+  // ==========================================
+  window.getBrandLoaderHtml = function(text = 'Loading Sports Experience...', extraClass = '') {
+    return `
+      <div class="catalogue-loader-wrapper col-12 text-center py-5 ${extraClass}" style="grid-column: 1 / -1; width: 100%;">
+        <div class="loader">
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+        <p class="text-muted fw-bold mt-3" style="letter-spacing: 0.5px;">${text}</p>
+      </div>
+    `;
+  };
+
+  function initSitePagePreloader() {
+    // Avoid running on admin pages
+    if (window.location.pathname.includes('/admin')) return;
+
+    let preloader = document.getElementById('sitePagePreloader');
+    if (!preloader) {
+      preloader = document.createElement('div');
+      preloader.id = 'sitePagePreloader';
+      preloader.innerHTML = `
+        <div class="loader">
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+        <p class="text-dark fw-bold mt-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Loading Snowtop Sports...</p>
+      `;
+      document.body.prepend(preloader);
+    }
+
+    const dismissPreloader = () => {
+      if (!preloader || preloader._dismissed) return;
+      preloader._dismissed = true;
+      preloader.classList.add('fade-out');
+      setTimeout(() => {
+        if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
+      }, 450);
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(dismissPreloader, 150);
+    } else {
+      window.addEventListener('load', () => setTimeout(dismissPreloader, 150));
+      setTimeout(dismissPreloader, 2500);
+    }
+  }
+
+  initSitePagePreloader();
 });
